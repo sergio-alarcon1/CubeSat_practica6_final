@@ -1,18 +1,20 @@
-# Proyecto CubeSat UD34 2026
-Repositorio para el desarrollo Proyecto CubeSat UD34 2026
+# 🛰️ Proyecto CubeSat UD34 2026
 
-### Integrantes
-## Grupo 4
--ANDRES FELIPE AGUDELO ZAPATA
--JESUS SEBASTIAN MENDOZA MENDOZA
+Repositorio para el desarrollo del **Proyecto CubeSat UD34 2026**.
 
-## Grupo 7
-JOSE MANUEL ARIAS TORO
-FELIPE JIMENEZ RAMIREZ
+## 👥 Integrantes
 
-## Grupo 8
-SERGIO ANDRES ALARCON LOPEZ
-LEONEL JOSE PIMIENTA RODRIGUEZ
+### Grupo 4
+- Andrés Felipe Agudelo Zapata
+- Jesús Sebastián Mendoza Mendoza
 
-## 💡 Indice
-- [📄 Documentos ](Documentos)
+### Grupo 7
+- José Manuel Arias Toro
+- Felipe Jiménez Ramírez
+
+### Grupo 8
+- Sergio Andrés Alarcón López
+- Leonel José Pimienta Rodríguez
+
+## 💡 Índice
+- [📄 Documentos](Documentos)
