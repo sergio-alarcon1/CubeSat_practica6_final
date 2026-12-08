@@ -1,0 +1,132 @@
+# -*- coding: utf-8 -*-
+# UD34 / Equipo 7. Integracion mecanica preliminar, no chasis de vuelo.
+# Ejecutar en FreeCAD GUI. Los STEP originales se conservan sin cambios.
+import os
+import FreeCAD as App
+import FreeCADGui as Gui
+import ImportGui
+try:
+    from PySide import QtWidgets
+except ImportError:
+    try:
+        from PySide6 import QtWidgets
+    except ImportError:
+        from PySide2 import QtWidgets
+
+V = App.Vector
+
+def box(doc, parent, name, label, dims, pos, color, transparency=0):
+    o = doc.addObject('Part::Box', name)
+    o.Label = label
+    o.Length, o.Width, o.Height = dims
+    parent.addObject(o)
+    o.Placement.Base = V(*pos)
+    o.ViewObject.ShapeColor = color
+    o.ViewObject.LineColor = (0.22, 0.25, 0.28)
+    o.ViewObject.Transparency = transparency
+    return o
+
+def part(doc, name, label):
+    o = doc.addObject('App::Part', name)
+    o.Label = label
+    return o
+
+def choose_step(folder, names, keyword):
+    files = [f for f in os.listdir(folder) if f.lower().endswith(('.step','.stp'))]
+    for n in names:
+        for f in files:
+            if f.lower() == n.lower():
+                return os.path.join(folder,f)
+    matches = [f for f in files if keyword.lower() in f.lower()]
+    if len(matches)==1:
+        return os.path.join(folder,matches[0])
+    p, _ = QtWidgets.QFileDialog.getOpenFileName(None, 'Seleccionar STEP '+keyword, folder, 'STEP (*.step *.stp *.STEP *.STP)')
+    if not p:
+        raise RuntimeError('No se selecciono STEP '+keyword)
+    return p
+
+def import_pcb(doc, name, label, filename, bounds, z):
+    group = part(doc, name, label)
+    before = {o.Name for o in doc.Objects}
+    ImportGui.insert(filename, doc.Name)
+    doc.recompute()
+    new = [o for o in doc.Objects if o.Name not in before]
+    if not new:
+        raise RuntimeError('Importacion vacia: '+filename)
+    names = {o.Name for o in new}
+    roots = [o for o in new if not any(p.Name in names for p in o.InList)]
+    if not roots:
+        raise RuntimeError('No se encontraron objetos raiz: '+filename)
+    for o in roots:
+        group.addObject(o)
+    xmin,ymin,xmax,ymax = bounds
+    group.Placement.Base = V(50-(xmin+xmax)/2,50-(ymin+ymax)/2,z)
+    group.addProperty('App::PropertyString','ArchivoSTEP','UD34')
+    group.ArchivoSTEP = os.path.basename(filename)
+    group.addProperty('App::PropertyString','Estado','UD34')
+    group.Estado = 'STEP real de Altium; posicion preliminar'
+    doc.recompute()
+    return group
+
+def run():
+    root = QtWidgets.QFileDialog.getExistingDirectory(None,'Seleccionar carpeta UD34_Integracion_3D')
+    if not root:
+        return
+    stepdir = os.path.join(root,'01_PCB_STEP')
+    if not os.path.isdir(stepdir):
+        raise RuntimeError('No existe 01_PCB_STEP dentro de la carpeta seleccionada.')
+    obcfile = choose_step(stepdir,['UD34_OBC_asistida.step','UD34_PCB2_OBC_REV1.0.step'],'OBC')
+    commfile = choose_step(stepdir,['UD34_PCB3_COMMS_REV1.0.step'],'COMMS')
+    doc = App.newDocument('UD34_Integracion_Preliminar')
+    doc.Label = 'UD34 - Integracion 3D preliminar V0.1'
+    # Envolvente nominal 1U: 100 x 100 x 113.5 mm. Perfiles y espesores de estudio, NO cualificados.
+    frame = part(doc,'Chasis','01 | Chasis conceptual 1U')
+    frame.addProperty('App::PropertyString','Estado','UD34')
+    frame.Estado = 'Conceptual: no aprobado para fabricacion ni vuelo'
+    W,H = 100.0,113.5
+    leg,t = 8.5,1.4
+    metal=(0.72,0.76,0.80)
+    for i,(sx,sy) in enumerate(((0,0),(1,0),(0,1),(1,1)),1):
+        x = 0 if sx==0 else W-leg
+        y = 0 if sy==0 else W-leg
+        xt = 0 if sx==0 else W-t
+        yt = 0 if sy==0 else W-t
+        box(doc,frame,'Rail%dA'%i,'Riel %d - ala X'%i,(leg,t,H),(x,yt,0),metal)
+        box(doc,frame,'Rail%dB'%i,'Riel %d - ala Y'%i,(t,leg-t,H),(xt,y+(t if sy==0 else 0),0),metal)
+    # Marcos abiertos; se conservan accesos y se omiten paneles/fijaciones en esta fase.
+    for k,z in enumerate((0,H-4),1):
+        box(doc,frame,'Frame%dX1'%k,'Marco %d - X anterior'%k,(W-2*leg,t,4),(leg,0,z),metal)
+        box(doc,frame,'Frame%dX2'%k,'Marco %d - X posterior'%k,(W-2*leg,t,4),(leg,W-t,z),metal)
+        box(doc,frame,'Frame%dY1'%k,'Marco %d - Y izquierdo'%k,(t,W-2*leg,4),(0,leg,z),metal)
+        box(doc,frame,'Frame%dY2'%k,'Marco %d - Y derecho'%k,(t,W-2*leg,4),(W-t,leg,z),metal)
+    # Alturas de referencia Z elegidas para separar envolventes STEP; no son posiciones de tornillos.
+    eps = part(doc,'PCB1_EPS','02 | PCB1 EPS - PROVISIONAL')
+    box(doc,eps,'EPS_Placeholder','Sustrato de referencia EPS (maximo ICD)',(90.170,96.012,1.6),(-90.170/2,-96.012/2,-1.6),(0.78,0.51,0.19),35)
+    eps.Placement.Base=V(50,50,13)
+    obc=import_pcb(doc,'PCB2_OBC','03 | PCB2 OBC - STEP REAL',obcfile,(0,0,90.17,96.012),38)
+    comm=import_pcb(doc,'PCB3_COMMS','04 | PCB3 COMMS - STEP REAL',commfile,(0,0,68.1735972612,42.901),64)
+    adcs=part(doc,'PCB4_ADCS','05 | PCB4 PL-ADCS - PROVISIONAL')
+    box(doc,adcs,'ADCS_Placeholder','Sustrato de referencia PL-ADCS (rotado)',(90.170,95.890,1.6),(-90.170/2,-95.890/2,-1.6),(0.53,0.30,0.72),35)
+    adcs.Placement.Base=V(50,50,91)
+    doc.recompute()
+    Gui.activeDocument().activeView().viewAxonometric()
+    Gui.activeDocument().activeView().fitAll()
+    output=os.path.join(root,'06_Ensamblaje_FreeCAD')
+    os.makedirs(output,exist_ok=True)
+    base='UD34_Integracion_Preliminar_V01'
+    filename=os.path.join(output,base+'.FCStd')
+    i=2
+    while os.path.exists(filename):
+        filename=os.path.join(output,base+'_'+str(i)+'.FCStd'); i+=1
+    doc.saveAs(filename)
+    App.Console.PrintMessage('\nUD34: ensamblaje preliminar guardado en '+filename+'\n')
+    App.Console.PrintMessage('OBC Z: 27.870 a 46.570 mm; COMMS Z: 54.500 a 77.000 mm.\n')
+    App.Console.PrintMessage('EPS y PL/ADCS: solo sustratos de referencia. Sin comprobacion de interferencias ni fijaciones definitivas.\n')
+    QtWidgets.QMessageBox.information(None,'UD34 - Modelo preliminar','Ensamblaje creado y guardado:\n'+filename+'\n\nEPS y PL/ADCS son provisionales. No es un chasis aprobado.')
+
+try:
+    run()
+except Exception as exc:
+    App.Console.PrintError('UD34: '+str(exc)+'\n')
+    QtWidgets.QMessageBox.critical(None,'UD34 - Error',str(exc))
+    raise

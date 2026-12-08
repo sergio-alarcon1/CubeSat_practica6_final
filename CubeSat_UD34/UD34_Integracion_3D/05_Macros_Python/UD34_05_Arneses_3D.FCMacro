@@ -1,0 +1,219 @@
+# -*- coding: utf-8 -*-
+# UD34 / E7 V05: arneses funcionales simplificados, NO planos de arnes definitivo.
+# Ejecutar en FreeCAD GUI sobre V04. No mueve ni modifica las piezas previas.
+import os, csv, math
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+try:
+    from PySide import QtWidgets
+except ImportError:
+    try:
+        from PySide6 import QtWidgets
+    except ImportError:
+        from PySide2 import QtWidgets
+V=App.Vector
+RED=(0.83,0.16,0.13); ORANGE=(0.94,0.48,0.13); BLACK=(0.12,0.13,0.15)
+BLUE=(0.12,0.42,0.84); GREEN=(0.15,0.65,0.32); YELLOW=(0.94,0.75,0.12)
+PURPLE=(0.60,0.28,0.78); BEIGE=(0.87,0.73,0.48); GRAY=(0.58,0.62,0.67)
+
+def prop(o,kind,key,value):
+    o.addProperty(kind,key,'UD34'); setattr(o,key,value)
+
+def group(doc,name,label,parent=None,note=''):
+    g=doc.addObject('App::Part',name); g.Label=label
+    if parent is not None: parent.addObject(g)
+    prop(g,'App::PropertyString','Estado',note)
+    return g
+
+def feature(doc,g,name,label,shape,color):
+    if shape.isNull() or not shape.isValid(): raise RuntimeError('Geometria invalida: '+name)
+    o=doc.addObject('Part::Feature',name); o.Label=label; g.addObject(o); o.Shape=shape
+    o.ViewObject.ShapeColor=color; o.ViewObject.LineColor=tuple(c*.65 for c in color)
+    return o
+
+def point(p): return p if isinstance(p,App.Vector) else V(*p)
+def unit(p): return p*(1.0/p.Length)
+
+def rounded(points,r=3.0):
+    # Redondeo mediante arcos tangentes. Se limita por la longitud de cada segmento.
+    pts=[]
+    for p in points:
+        p=point(p)
+        if not pts or (p-pts[-1]).Length>1.e-5: pts.append(p)
+    if len(pts)<2: raise ValueError('Ruta sin longitud')
+    edges=[]; cursor=pts[0]; actual=[]
+    def line(a,b):
+        if (a-b).Length>1.e-5: edges.append(Part.makeLine(a,b))
+    for i in range(1,len(pts)-1):
+        a,b,c=pts[i-1:i+2]; u=unit(a-b); v=unit(c-b)
+        ang=math.acos(max(-1.,min(1.,u.dot(v))))
+        if ang<.08 or ang>math.pi-.08:
+            line(cursor,b); cursor=b; continue
+        tangent=min(r/math.tan(ang/2),.44*(a-b).Length,.44*(c-b).Length)
+        q1=b+u*tangent; q2=b+v*tangent
+        rr=tangent*math.tan(ang/2)
+        center=b+unit(u+v)*(rr/math.sin(ang/2))
+        mid=center+unit(b-center)*rr
+        line(cursor,q1)
+        edges.append(Part.Arc(q1,mid,q2).toShape()); cursor=q2; actual.append(rr)
+    line(cursor,pts[-1]); return Part.Wire(edges), pts, actual
+
+def fallback_tube(pts,r):
+    parts=[]
+    for a,b in zip(pts,pts[1:]): parts.append(Part.makeCylinder(r,(b-a).Length,a,unit(b-a)))
+    for p in pts[1:-1]: parts.append(Part.makeSphere(r,p))
+    return Part.makeCompound(parts)
+
+def cable(doc,g,name,label,coords,d,color,rows,bend=3.0,ffc=False):
+    wire,pts,radii=rounded(coords,bend)
+    tangent=wire.Edges[0].tangentAt(wire.Edges[0].FirstParameter)
+    tangent=unit(tangent); p=pts[0]; method='Barrido redondeado'
+    if ffc:
+        # Todas las rutas FFC se mantienen en el plano YZ, ancho paralelo a X.
+        w=d; t=.20; ex=V(1,0,0); ey=unit(tangent.cross(ex))
+        pp=[p+ex*(w/2)+ey*(t/2),p-ex*(w/2)+ey*(t/2),p-ex*(w/2)-ey*(t/2),p+ex*(w/2)-ey*(t/2)]
+        profile=Part.makePolygon(pp+[pp[0]])
+    else: profile=Part.Wire([Part.makeCircle(d/2,p,tangent)])
+    try:
+        shape=wire.makePipeShell([profile],True,False)
+        if shape.isNull() or not shape.isValid() or not shape.Solids: raise ValueError('Sweep invalido')
+    except Exception:
+        method='Segmentos aproximados (fallback)'
+        if ffc:
+            pieces=[]
+            for a,b in zip(pts,pts[1:]):
+                tang=unit(b-a); ex=V(1,0,0); ey=unit(tang.cross(ex)); w=d; t=.20
+                pp=[a+ex*(w/2)+ey*(t/2),a-ex*(w/2)+ey*(t/2),a-ex*(w/2)-ey*(t/2),a+ex*(w/2)-ey*(t/2)]
+                pieces.append(Part.Face(Part.makePolygon(pp+[pp[0]])).extrude(b-a))
+            shape=Part.makeCompound(pieces)
+        else: shape=fallback_tube(pts,d/2)
+    o=feature(doc,g,name,label,shape,color)
+    length=wire.Length if method=='Barrido redondeado' else sum((b-a).Length for a,b in zip(pts,pts[1:]))
+    prop(o,'App::PropertyLength','LongitudCAD',length)
+    prop(o,'App::PropertyLength','AnchoODiametro',d)
+    prop(o,'App::PropertyString','Metodo',method)
+    prop(o,'App::PropertyString','Estado','Ruta ilustrativa; sin comprobacion de radio minimo, holgura o terminales; no usar como longitud de corte.')
+    rows.append([g.Label.split(' | ')[0],label,round(length,2),d,'cinta' if ffc else 'mazo',method,round(min(radii),2) if radii else '',g.Estado])
+    return o
+
+def anchor(doc,g,key,p,desc):
+    # Marcador naranja de punto de conexion; NO es un conector comercial.
+    o=feature(doc,g,'Anchor_'+key,key+' | punto provisional',Part.makeSphere(.85,point(p)),ORANGE)
+    prop(o,'App::PropertyString','Estado',desc); return p
+
+def local(doc,name,p): return doc.getObject(name).Placement.multVec(V(*p))
+def xyz(p): return (p.x,p.y,p.z) if isinstance(p,App.Vector) else p
+
+def run():
+    doc=App.ActiveDocument
+    required=('Chasis','PCB1_EPS','PCB2_OBC','PCB3_COMMS','PCB4_ADCS','Bateria2S','PanelesSolares','SoportesV03','CamaraV03','MagnetorquersV04','SensoresSolaresV04','AntenaV04')
+    if not doc or not all(doc.getObject(n) for n in required): raise RuntimeError('Abre V04 guardada antes de ejecutar la macro.')
+    if doc.getObject('ArnesesV05'): raise RuntimeError('Los arneses V05 ya existen. No se duplicaran.')
+    if not doc.FileName: raise RuntimeError('Guarda V04 primero.')
+    folder=os.path.dirname(doc.FileName); stem='UD34_Integracion_Preliminar_V05'; file=os.path.join(folder,stem+'.FCStd'); i=2
+    while os.path.exists(file): file=os.path.join(folder,stem+'_%d.FCStd'%i); i+=1
+    # Las rutas se calcularon para la distribucion V04. Evitar rutas equivocadas si se movieron las PCB.
+    expected={'PCB1_EPS':(50,50,13),'PCB2_OBC':(4.915,1.994,38),'PCB3_COMMS':(15.9132013694,50.5495,64),'PCB4_ADCS':(50,50,91)}
+    for k,p in expected.items():
+        pl=doc.getObject(k).Placement
+        if (pl.Base-V(*p)).Length>.05 or (pl.Rotation.multVec(V(1,0,0))-V(1,0,0)).Length>1.e-5 or (pl.Rotation.multVec(V(0,0,1))-V(0,0,1)).Length>1.e-5:
+            raise RuntimeError('Posicion de '+k+' diferente a V04. No se generan rutas sin actualizar coordenadas.')
+    rows=[]
+    doc.openTransaction('UD34 V05 - arneses conceptuales')
+    try:
+        root=group(doc,'ArnesesV05','13 | Arneses 3D W01-W21',note='DOC-00 secciones 9-11. Mazo funcional por conexion, no conductor por pin. Geometria ilustrativa; interferencias, holguras, contrapartes y retencion pendientes.')
+        power=group(doc,'ArnesesPotencia','Potencia y energia',root)
+        signal=group(doc,'ArnesesDigital','Datos, control y camara',root)
+        external=group(doc,'ArnesesExternos','RF, actuadores y sensores',root)
+        proxies=group(doc,'AnclajesV05','14 | Extremos provisionales - marcadores',note='No son conectores reales. H1/H2/J501 no aparecen identificados en STEP OBC; EPS/ADCS son sustratos provisionales. Otros extremos externos se simplifican.')
+        def A(k,p,n='Posicion de referencia, no comprobada contra contraparte'): return anchor(doc,proxies,k,p,n)
+        def G(parent,num,desc,note='Extremos y trayecto ilustrativos; comprobar montaje real.'):
+            return group(doc,'W%02d'%num,'W%02d | %s'%(num,desc),parent,note)
+        def C(g,k,desc,coords,d,col,**kw): return cable(doc,g,g.Name+'_'+k,desc,coords,d,col,rows,**kw)
+        # Anchors near edges; placeholders, not claims of physical pin locations.
+        h1=A('OBC_H1',(7,60,40),'H1: posicion ilustrativa; conector no identificado en STEP.')
+        h2=A('OBC_H2',(7,33,40),'H2: posicion ilustrativa; retorno H2-32 ramificado, no representa su pin fisico.')
+        j501=A('OBC_J501',(60,94,40),'J501: posicion ilustrativa; FFC y orientacion de contacto pendientes.')
+        e101=A('EPS_J101',(7,33,15)); e102=A('EPS_J102',(7,47,15)); e103=A('EPS_J103',(7,62,15)); e104=A('EPS_J104',(7,72,15))
+        e105=A('EPS_J105',(93,27,15)); e110=A('EPS_J110',(93,39,15))
+        ad1=A('ADCS_J1',(7,55,93)); adcam=A('ADCS_J_CAM',(60,94,93)); jov=A('ADCS_J_OV',(60,69,93)); cam=A('CAM_Entrada',(60,61,94))
+        act=A('ADCS_J_ACTUATORS',(8,36,93))
+        # Real STEP COMMS: bounding-box centers of JST opening and SMA mating axis.
+        j201=local(doc,'PCB3_COMMS',(4.315,20.83,7.0)); j202=local(doc,'PCB3_COMMS',(4.575,7.87,7.0)); sma=local(doc,'PCB3_COMMS',(68.17,15.835,.45))
+        # Power mazos: three colors are functional branches, not a count of individual conductors.
+        for num,src,dst,y,desc in [(1,e101,h2,33,'EPS J101 a OBC H2'),(2,e102,ad1,47,'EPS J102 a ADCS J1')]:
+            g=G(power,num,desc)
+            for k,col,delta in [('5V',RED,-2.0),('3V3',ORANGE,0),('GND',BLACK,2.0)]:
+                a=(src[0],src[1]+delta,src[2]); b=(dst[0],dst[1]+delta,dst[2]); lane=2.6
+                C(g,k,k,[a,(lane,y+delta,a[2]),(lane,y+delta,b[2]),(lane,b[1],b[2]),b],1.2,col,bend=1.0)
+        g=G(power,3,'EPS J103 a COMMS J202','J202 real (centro de boca STEP); EPS extremo provisional; sin pines individuales.')
+        for k,col,delta in [('5V',RED,-1.0),('GND',BLACK,1.0)]:
+            b=j202+V(0,delta,0); a=(7,62+delta,15)
+            C(g,k,k,[a,(2.9,62+delta,15),(2.9,62+delta,75),(b.x,b.y,75),b],1.25,col,bend=2)
+        # W04 includes H2 ground branch; bundle colors distinguish functional groups.
+        g=G(signal,4,'OBC H1/H2 a ADCS J1','I2C, SPI, 7 controles y retorno H2-32; mazos funcionales sin individualizar pines.')
+        for k,col,y,d in [('I2C',GREEN,57,1.25),('SPI',YELLOW,61,1.6),('MTQ',PURPLE,65,1.8)]:
+            C(g,k,k,[(7,y,40),(2.8,y,40),(2.8,y,95),(7,y,95),(7,55,93)],d,col,bend=1.2)
+        C(g,'GND','Retorno H2-32',[h2,(3.0,33,40),(3.0,36,43),(3.0,36,95),(7,53,95),ad1],1.25,BLACK,bend=1.2)
+        g=G(signal,5,'OBC H1/H2 a COMMS J201','J201 STEP real; H1 y H2 provisionales. UART TX/RX/AUX y retorno, no pines individuales.')
+        C(g,'UART','UART TX/RX + AUX',[h1,(3,60,42),(3,70,75),(j201.x,j201.y,75),j201],1.8,BLUE,bend=2)
+        b=j201+V(0,2,0)
+        C(g,'GND','Retorno H2-32',[h2,(2.6,33,42),(2.6,68,74),(b.x,b.y,74),b],1.2,BLACK,bend=1.2)
+        g=G(signal,6,'OBC H1/H2 a EPS J104')
+        C(g,'I2C','SDA + SCL',[h1,(3,69,40),(3,72,15),e104],1.35,GREEN,bend=1.3)
+        C(g,'GND','Retorno H2-32',[h2,(3.2,34,40),(3.2,74,32),(3.2,74,15),e104],1.1,BLACK,bend=1)
+        g=G(signal,7,'FFC J501 a J_CAM y adaptador J_OV','DOC-00: FFC 30 contactos pin n a n; ancho CAD 16 mm, espesor 0.20 mm asumidos. Orientacion, curvatura y FFC final pendientes. Tramo J_OV ilustrativo.')
+        C(g,'FFC','FFC 30 contactos',[j501,(60,98.4,40),(60,98.4,94),(60,94,94),adcam],16,BEIGE,bend=.45,ffc=True)
+        C(g,'Adapter','Enlace local J_OV a camara',[jov,(60,65,93),cam],8,BEIGE,bend=1,ffc=True)
+        # On-board adaptation is electrical circuitry, not a wire: J_CAM to J_OV intentionally not modelled as cable.
+        g=G(external,8,'ADCS J_ACTUATORS a bobinas XYZ','Tres pares flotantes, no conectar a GND. Extremos de bobina ilustrativos; sin terminal real.')
+        for k,route in [('X',[act,(3.8,36,96),(3.8,47,93),(3.8,47,62),(3.8,48,62)]),('Y',[(9,36,93),(9,8,94),(50,3.1,94),(50,3.1,89)]),('Z',[(10,36,93),(3.8,29,95),(3.8,29,22),(28,38,22)])]:
+            C(g,k,'Par bobina '+k,route,1.35,PURPLE,bend=1.4)
+        g=G(external,9,'E22 SMA a dipolo','Centro del SMA localizado por STEP (eje +X); extremo AntFeed conceptual, coaxial 50 ohm, diametro 2.5 mm supuesto; acoplamiento y radio de curvatura pendientes.')
+        C(g,'RF','Coaxial 50 ohm',[sma,(95,sma.y,sma.z),(97,sma.y,sma.z),(97,67,8),(90,67,7),(50,50,4)],2.5,GRAY,bend=4)
+        g=G(power,10,'Pack protegido a EPS J105','Origen en extremo de pack ilustrativo; PCM no modelado. No representa cableado de celdas ni conexion al punto medio.')
+        pack=A('PACK_PCM',(84,23.5,65),'Salida pack protegido conceptual; PCM no modelado.')
+        for k,col,delta in [('Pplus',ORANGE,-1),('Pminus',BLACK,1)]:
+            C(g,k,k,[(84,23.5+delta,65),(96.5,24+delta,65),(97,24+delta,15),(93,27+delta,15)],1.4,col,bend=2)
+        # Solar power: face exits and ports are placeholders, not verified connector positions.
+        solar=[('PX',(98.5,21,19),(97.0,21,15),(93,21,15)),('MX',(1.5,81,19),(3.0,81,15),(7,81,15)),('PY',(70,98.5,19),(70,97,15),(70,94,15)),('MY',(30,1.5,19),(30,3,15),(30,6,15))]
+        for i,(key,a,m,b) in enumerate(solar,11):
+            A('EPS_J%d'%(106+i-11),b); A('PV_'+key,a,'Salida de panel conceptual, no terminal de celda.')
+            g=G(power,i,'Panel '+key+' a EPS J%d'%(106+i-11))
+            for k,col,off in [('PVplus',RED,-.65),('PVminus',BLACK,.65)]:
+                shift=(0,off,0) if key.endswith('X') else (off,0,0)
+                route=[tuple(x+y for x,y in zip(p,shift)) for p in (a,m,b)]
+                C(g,k,k,route,1.05,col,bend=1)
+        # BPW34: points on inner backs of simplified sensor bodies.
+        sensors=[('PX',(98.2,50,104),[(96.5,50,104),(96.5,50,95),(91,50,93)]),('MX',(1.8,50,104),[(3,50,104),(3,50,95),(8,50,93)]),('PY',(50,98.2,104),[(50,97.8,104),(50,97.8,95),(50,92,93)]),('MY',(50,1.8,104),[(50,3,104),(50,3,95),(50,8,93)]),('PZ',(20,50,111.7),[(20,50,104),(20,50,93)]),('MZ',(20,50,1.8),[(3,50,6),(3,53,90),(3,53,95),(8,53,93)])]
+        for i,(key,a,rest) in enumerate(sensors,15):
+            b=rest[-1]; A('ADCS_J_SUN%d'%(i-14),b)
+            g=G(external,i,'BPW34 '+key+' a ADCS J_SUN%d'%(i-14),'Par anodo/catodo conceptual; montaje, polaridad y pasos por estructura pendientes.')
+            C(g,'Pair','Par sensor '+key,[a]+rest,1.0,GREEN,bend=1)
+        g=G(power,21,'NTC pack a EPS J110','Sensor NTC y su montaje no modelados. Par de senal TS conceptual.')
+        ntc=A('PACK_NTC',(84,34,65),'NTC conceptual, no modelo comercial.')
+        C(g,'NTC','NTC sense + retorno',[ntc,(96.5,34,65),(97,39,15),e110],1.0,GREEN,bend=1.5)
+        doc.recompute()
+        # Keep the previous solar visibility; hide anchors by default for a clean view.
+        proxies.ViewObject.Visibility=False
+        doc.Label='UD34 - Integracion 3D preliminar V0.5'
+        doc.commitTransaction()
+    except Exception:
+        doc.abortTransaction(); raise
+    doc.recompute(); doc.saveAs(file)
+    # CSV in existing arneses folder, or next to FCStd if hierarchy differs.
+    arndir=os.path.join(os.path.dirname(folder),'04_Arneses')
+    if not os.path.isdir(arndir): arndir=folder
+    csvfile=os.path.join(arndir,os.path.splitext(os.path.basename(file))[0]+'_Rutas.csv')
+    try:
+        with open(csvfile,'w',newline='',encoding='utf-8-sig') as f:
+            writer=csv.writer(f,delimiter=';'); writer.writerow(['Arnes','Ramal visual','Longitud CAD mm (no corte)','Diametro o ancho mm','Tipo','Metodo geometrico','Radio minimo geometrico mm (no verificado)','Limitaciones']); writer.writerows(rows)
+    except OSError as exc: App.Console.PrintWarning('No se pudo guardar CSV: '+str(exc)+'\n')
+    Gui.activeDocument().activeView().viewAxonometric(); Gui.activeDocument().activeView().fitAll()
+    App.Console.PrintMessage('\nUD34 V05 guardado: '+file+'\n'+str(len(rows))+' ramales visuales; 21 IDs funcionales. Sin revision de colisiones.\n')
+    QtWidgets.QMessageBox.information(None,'UD34 V05','Guardado en:\n'+file+'\n\n21 arneses funcionales simplificados. Los marcadores de extremos provisionales estan ocultos. No se movieron piezas existentes. Las rutas no son planos de cableado aprobados.')
+try:
+    run()
+except Exception as exc:
+    App.Console.PrintError('UD34: '+str(exc)+'\n'); QtWidgets.QMessageBox.critical(None,'UD34 - Error',str(exc)); raise
