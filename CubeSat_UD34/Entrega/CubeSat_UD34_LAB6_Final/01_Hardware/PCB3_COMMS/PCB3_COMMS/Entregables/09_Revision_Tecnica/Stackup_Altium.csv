@@ -1,0 +1,3 @@
+index,layer,type,material,thickness_mil,thickness_mm,dielectric_constant
+1,Top Layer,copper,copper,1.4000,0.0356,
+2,Bottom Layer,copper,copper,1.4000,0.0356,

@@ -1,0 +1,11 @@
+[Design]
+Version=1.0
+AutoSheetNumbering=1
+
+[Document1]
+DocumentPath=Board1\Schematic1\P1.schdoc
+UniqueId=41AD68D9-608C-4461-A66D-4428A458B736
+
+[Document2]
+DocumentPath=Board1\PCB1.pcbdoc
+UniqueId=E2F477E5-2BA9-4DF4-918D-7FAC82662CF6

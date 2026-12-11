@@ -1,0 +1,20 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: COMMS.PcbDoc   06/12/2026  12:23:39 p. m.
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII Plated RoundHoles File : COMMS-Plated.TXT
+ASCII Non-Plated RoundHoles File : COMMS-NonPlated.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      0.305mm (12mil)                                           Round             40        PTH        236.17mm (9.30inch)
+T2      0.8mm (31mil)                                             Round             2         PTH        3.50mm (0.14inch)
+T3      0.9mm (35mil)                                             Round             15        PTH        78.17mm (3.08inch)
+T4      1mm (39mil)                                               Round             2         PTH        2.50mm (0.10inch)
+T5      1.02mm (40mil)                                            Round             4         PTH        8.43mm (0.33inch)
+T6      2.2mm (87mil)                                             Round             3         NPTH       80.85mm (3.18inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              66
+
+Total Processing Time (hh:mm:ss) : 00:00:00

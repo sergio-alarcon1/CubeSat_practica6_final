@@ -1,0 +1,86 @@
+Protel Design System Design Rule Check
+PCB File : C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc
+Date     : 06/12/2026
+Time     : 12:19:30 p. m.
+
+Processing Rule : Clearance Constraint (Gap=0.2mm) (InPolygon),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=0.2mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+Rule Violations :0
+
+Processing Rule : Un-Routed Net Constraint ( (All) )
+Rule Violations :0
+
+Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.25mm) (Max=2mm) (Preferred=0.5mm) (InNetClass('GROUND'))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.2mm) (Max=0.5mm) (Preferred=0.25mm) (All)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.25mm) (Max=1mm) (Preferred=0.5mm) (InNetClass('POWER_3V3'))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.5mm) (Max=2mm) (Preferred=1mm) (InNetClass('POWER_5V'))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.2mm) (Max=0.4mm) (Preferred=0.25mm) (InNetClass('DIGITAL_SIGNALS'))
+Rule Violations :0
+
+Processing Rule : Routing Topology Rule(Topology=Shortest) (All)
+Rule Violations :0
+
+Processing Rule : Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)
+Rule Violations :0
+
+Processing Rule : Minimum Annular Ring (Minimum=0.203mm) (IsPad)
+Rule Violations :0
+
+Processing Rule : Minimum Annular Ring (Minimum=0.152mm) (IsVia)
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)
+Rule Violations :0
+
+Processing Rule : Hole To Hole Clearance (Gap=0.5mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=0.102mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Silk To Solder Mask (Clearance=0.152mm) (IsPad),(All)
+Rule Violations :0
+
+Processing Rule : Silk to Silk (Clearance=0.152mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Net Antennae (Tolerance=0mm) (All)
+Rule Violations :0
+
+Processing Rule : Board Clearance Constraint (Gap=0mm) (All)
+Rule Violations :0
+
+Processing Rule : Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)
+Rule Violations :0
+
+Waived Violations Of Rule : Board Clearance Constraint (Gap=0mm) (All)
+   Waived Violation between Board Outline Clearance(Outline Edge): (0.131mm < 0.508mm) Between Board Edge And Track (12.495mm,10.987mm)(55.495mm,10.987mm) on Top Overlay Waived by Jose Manuel Arias Toro at 06/12/2026 12:12:57 p. m.El conector SMA integrado en el módulo E22-400T30D sobresale intencionalmente del contorno de PCB3 COMMS para facilitar la conexión del cable coaxial de 50 O. Las violaciones corresponden exclusivamente a líneas de representación del componente en Top Overlay y no a pistas conductoras. Se conserva la restricción de separación entre cobre y borde de la PCB de 0,508 mm. Copiar justificación
+   Waived Violation between Board Outline Clearance(Outline Edge): (0.131mm < 0.508mm) Between Board Edge And Track (12.495mm,34.987mm)(55.495mm,34.987mm) on Top Overlay Waived by Jose Manuel Arias Toro at 06/12/2026 12:12:57 p. m.El conector SMA integrado en el módulo E22-400T30D sobresale intencionalmente del contorno de PCB3 COMMS para facilitar la conexión del cable coaxial de 50 O. Las violaciones corresponden exclusivamente a líneas de representación del componente en Top Overlay y no a pistas conductoras. Se conserva la restricción de separación entre cobre y borde de la PCB de 0,508 mm. Copiar justificación
+   Waived Violation between Board Outline Clearance(Outline Edge): (0.131mm < 0.508mm) Between Board Edge And Track (55.495mm,10.987mm)(55.495mm,12.887mm) on Top Overlay Waived by Jose Manuel Arias Toro at 06/12/2026 12:12:57 p. m.El conector SMA integrado en el módulo E22-400T30D sobresale intencionalmente del contorno de PCB3 COMMS para facilitar la conexión del cable coaxial de 50 O. Las violaciones corresponden exclusivamente a líneas de representación del componente en Top Overlay y no a pistas conductoras. Se conserva la restricción de separación entre cobre y borde de la PCB de 0,508 mm. Copiar justificación
+   Waived Violation between Board Outline Clearance(Outline Edge): (0.131mm < 0.508mm) Between Board Edge And Track (55.495mm,12.887mm)(55.495mm,19.087mm) on Top Overlay Waived by Jose Manuel Arias Toro at 06/12/2026 12:12:57 p. m.El conector SMA integrado en el módulo E22-400T30D sobresale intencionalmente del contorno de PCB3 COMMS para facilitar la conexión del cable coaxial de 50 O. Las violaciones corresponden exclusivamente a líneas de representación del componente en Top Overlay y no a pistas conductoras. Se conserva la restricción de separación entre cobre y borde de la PCB de 0,508 mm. Copiar justificación
+   Waived Violation between Board Outline Clearance(Outline Edge): (Collision < 0.508mm) Between Board Edge And Track (55.495mm,12.887mm)(67.995mm,12.887mm) on Top Overlay Waived by Jose Manuel Arias Toro at 06/12/2026 12:12:57 p. m.El conector SMA integrado en el módulo E22-400T30D sobresale intencionalmente del contorno de PCB3 COMMS para facilitar la conexión del cable coaxial de 50 O. Las violaciones corresponden exclusivamente a líneas de representación del componente en Top Overlay y no a pistas conductoras. Se conserva la restricción de separación entre cobre y borde de la PCB de 0,508 mm. Copiar justificación
+   Waived Violation between Board Outline Clearance(Outline Edge): (0.131mm < 0.508mm) Between Board Edge And Track (55.495mm,19.087mm)(55.495mm,34.987mm) on Top Overlay Waived by Jose Manuel Arias Toro at 06/12/2026 12:12:57 p. m.El conector SMA integrado en el módulo E22-400T30D sobresale intencionalmente del contorno de PCB3 COMMS para facilitar la conexión del cable coaxial de 50 O. Las violaciones corresponden exclusivamente a líneas de representación del componente en Top Overlay y no a pistas conductoras. Se conserva la restricción de separación entre cobre y borde de la PCB de 0,508 mm. Copiar justificación
+   Waived Violation between Board Outline Clearance(Outline Edge): (Collision < 0.508mm) Between Board Edge And Track (55.495mm,19.087mm)(67.995mm,19.087mm) on Top Overlay Waived by Jose Manuel Arias Toro at 06/12/2026 12:12:57 p. m.El conector SMA integrado en el módulo E22-400T30D sobresale intencionalmente del contorno de PCB3 COMMS para facilitar la conexión del cable coaxial de 50 O. Las violaciones corresponden exclusivamente a líneas de representación del componente en Top Overlay y no a pistas conductoras. Se conserva la restricción de separación entre cobre y borde de la PCB de 0,508 mm. Copiar justificación
+   Waived Violation between Board Outline Clearance(Outline Edge): (Collision < 0.508mm) Between Board Edge And Track (67.995mm,12.887mm)(67.995mm,19.087mm) on Top Overlay Waived by Jose Manuel Arias Toro at 06/12/2026 12:12:57 p. m.El conector SMA integrado en el módulo E22-400T30D sobresale intencionalmente del contorno de PCB3 COMMS para facilitar la conexión del cable coaxial de 50 O. Las violaciones corresponden exclusivamente a líneas de representación del componente en Top Overlay y no a pistas conductoras. Se conserva la restricción de separación entre cobre y borde de la PCB de 0,508 mm. Copiar justificación
+Waived Violations :8
+
+
+Violations Detected : 0
+Waived Violations : 8
+Time Elapsed        : 00:00:00

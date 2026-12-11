@@ -1,0 +1,503 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD26\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">06/12/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">12:47:51 p. m.</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc" class="file"><acronym title="C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc">C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">18</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Waived Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">8</td></tr>
+</table>
+</td>
+</table><a name="ID3YDFD5DWZV5DBLKYGZ0UBFN2IMSH150JZJMGN5FGLUBHUILMGY0M"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDOANQUSJUWATDL2M1VRR2L0RJCBSVWJ3JE2EG00HR5FOXOPUPHPAP">Clearance Constraint (Gap=0.2mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDOFWBS1CYZYRRCVGZ0YZEAM1ODCYHWVJ2XMCBJLDGDZC5BOXMUHLI">Clearance Constraint (Gap=0.2mm) (InPolygon),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDPBV1WWM41K3DB44D2WWVXKBFOKKTWGEPF2NQ1CJ3XOIBOR2X4CMN">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDXNFCH1H2JXGOOTTI3E4VV3TX0MC3EU1ZJ10XYKXX0AKITGRXLHK">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDCL4HLQY1MAGXE3LZADKC4FDIBG02YIRNP4QBZHT3IVCCZXYHTJN">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDTDVAD1I5UP2IEHZQZ2XFZEXBEMKWDH3JQDKCXSH4RYRBPNUZFHBF">Width Constraint (Min=0.5mm) (Max=2mm) (Preferred=1mm) (InNetClass('POWER_5V'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDICES2VELAMXOQTETIGLLSIKWLMOOEFTX0PB2VGLPRRCWYI0CDO">Width Constraint (Min=0.2mm) (Max=0.5mm) (Preferred=0.25mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDS21KJIBWVPWBETPYLFIT0QZZXMJCNRNF2TDBZB1IUHTPOVDKV0E">Width Constraint (Min=0.25mm) (Max=2mm) (Preferred=0.5mm) (InNetClass('GROUND'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID0K0USAMY2GSXB4AZ5NNNKEB21KIVZASXBVGTP4OX3LOF3DPF42SF">Width Constraint (Min=0.25mm) (Max=1mm) (Preferred=0.5mm) (InNetClass('POWER_3V3'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDHQU0IW3R1NPTLOS5QQO01N1ZLOMSJDGJS2XGSAIVA1Y4XAVU5BKB">Width Constraint (Min=0.2mm) (Max=0.4mm) (Preferred=0.25mm) (InNetClass('DIGITAL_SIGNALS'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDHNSA030JXXDEFGKHKDYB11WHFGMTP5NYIRNPGLI0RTMU0T0BRBMO">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAP43D52YVJVZPB22Q0MN2XMC0KOJEGJNPOLDLOU4TIUO45C0HDG">Routing Layers(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDBTP5JSSMQYTMLG2QM3EDDLS23P3V10GKKDE4JQ4BIUIQYTTSIL">Routing Via (MinHoleWidth=0.305mm) (MaxHoleWidth=0.406mm) (PreferredHoleWidth=0.305mm) (MinWidth=0.711mm) (MaxWidth=0.813mm) (PreferedWidth=0.711mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDGZN5S1NEQH22OHOEBWWSWZK5EJEXTIQUTLZTMCCKFYTZXRQR1PVF">Differential Pairs Uncoupled Length using the Gap Constraints (Min=0.254mm) (Max=0.254mm) (Prefered=0.254mm)  and Width Constraints (Min=0.381mm) (Max=0.381mm) (Prefered=0.381mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDS0RPXU5GVL23VO1KRZO4TN0PFOY4ZE3WYIY4DI1PLIZFPVEVJRL">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDRNPKVCASSUJUJVDJBXQXE0B0AL3UKAHZFWXXNWFFUSFS0RY0CMKL">Fabrication Testpoint Style (Under Component=Yes) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDI2LWEP5BGKVQEVC33RXEINVMPOPUE3O4VP4IAAGTGXSC0N1WM3LC">Fabrication Testpoint Usage (Valid =One Required, Allow multiple per net=No) (All)</a></td>
+<td class="column2">9</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDMAU4FQP4DYFEB3K01JFLPBL5QEDA5BJYLWPV1OG3QCDFJ330YN0N">Assembly Testpoint Style (Under Component=Yes) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID4UIPKCEQ42O0NOWOGAA1DOFUGJFCSUEHKOMJKNJDJOZ4FESUEPWN">Assembly Testpoint Usage (Valid =One Required, Allow multiple per net=No) (All)</a></td>
+<td class="column2">9</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDSTL0SOH4PARBFUWTUYBTXIXXBN5QHT2QW5ZXNZCTGKC0TVV4BI">Minimum Annular Ring (Minimum=0.152mm) (IsVia)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXOSUGCN2FDSXC3YBVZHIU1WFGF2VY40QMHVOZJPR5Z52AMLT2XOM">Minimum Annular Ring (Minimum=0.203mm) (IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDFOO0GZKFGPUJZXML1MZWTL3SEVIUH5NWCB1QZNTTCJQZGALACYC">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXXHIE4KUYBK2BOEP0Z5KKAWOCDDZOUXME1M1D4P4JWLX0X1CKAPD">Pads and Vias to follow the Drill pairs settings</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDJKALSTNUUHJZON0QGL1U02DVIHPZEIGEWOJQS2L5PTFDCJTMGHZ">Hole To Hole Clearance (Gap=0.5mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDILAJW42FTDNRD0KIQGHV2R52THVLU5KLVKVVCYO2RONC50UNIORD">Minimum Solder Mask Sliver (Gap=0.102mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID0EF1MJLB54C2JQX5MRJ1LSEIJOXJSC4WU1PFOGL04CHFFFQEJNGI">Silk To Solder Mask (Clearance=0.152mm) (IsPad),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDEE3AOW4PLLWCPI3DD0S3HW4I0KRLCWV5ULIMYYI1YGSKWYJXEJ2E">Silk to Silk (Clearance=0.152mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDBNVNO40L5VLOBNDA25WY24WLLH0VKZ1MVGICP4PDYVJYB1L5WSZH">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDHWYEBREJMCXVBQ3BRQ0EB3UTKBRJVWUKMGPUQWGYRSYOERGNSQFM">Board Clearance Constraint (Gap=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDHL1BWFQBR4KEHIJKARHISYHU0GEP0TVKZGQLMTHNHV4OJMQRCIFG">Component Clearance Constraint ( Horizontal Gap = 0.25mm, Vertical Gap = 0.254mm ) (All),(All) </a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDDSRWIVHECHFOOJE54LQJWMQAPEY5U2RU1DAVENOE3GNXLLDQTNGP">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">18</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Waived Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID2EHBMUC05T0SVPTMGQWB4JZCBN5WBOV5P0YZZJEXOLX3E35QM">Board Clearance Constraint (Gap=0mm) (All)</a></td>
+<td class="column2">8</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">8</td>
+</tr>
+</table><br><a name="IDSQSLHXNFEAYLHYROHN4QHX4MKOXXYIGTZWCABNEUAE4G3UCU43AE"><h2>Rule Violations</h2></a><a name="IDI2LWEP5BGKVQEVC33RXEINVMPOPUE3O4VP4IAAGTGXSC0N1WM3LC"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Fabrication Testpoint Usage (Valid =One Required, Allow multiple per net=No) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=985.482mil|Location2.X=2315.728mil|Location1.Y=1017.957mil|Location2.Y=2348.203mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=985.482mil|Location2.X=2315.728mil|Location1.Y=1017.957mil|Location2.Y=2348.203mil|Absolute=True">Fabrication Testpoint Usage: Net 3V3_CFG - Missing required testpoint</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1315.587mil|Location2.X=2154.642mil|Location1.Y=1030.611mil|Location2.Y=1869.666mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1315.587mil|Location2.X=2154.642mil|Location1.Y=1030.611mil|Location2.Y=1869.666mil|Absolute=True">Fabrication Testpoint Usage: Net 5V_RAD - Missing required testpoint</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1107.319mil|Location2.X=1422mil|Location1.Y=1107.659mil|Location2.Y=1422.341mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1107.319mil|Location2.X=1422mil|Location1.Y=1107.659mil|Location2.Y=1422.341mil|Absolute=True">Fabrication Testpoint Usage: Net 5V_SYS - Missing required testpoint</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1141.61mil|Location2.X=1613.834mil|Location1.Y=1553.749mil|Location2.Y=2025.973mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1141.61mil|Location2.X=1613.834mil|Location1.Y=1553.749mil|Location2.Y=2025.973mil|Absolute=True">Fabrication Testpoint Usage: Net AUX_COMMS - Missing required testpoint</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1107.319mil|Location2.X=3137.5mil|Location1.Y=614.959mil|Location2.Y=2645.14mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1107.319mil|Location2.X=3137.5mil|Location1.Y=614.959mil|Location2.Y=2645.14mil|Absolute=True">Fabrication Testpoint Usage: Net GND - Missing required testpoint</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1066.876mil|Location2.X=1613.834mil|Location1.Y=1927.213mil|Location2.Y=2474.171mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1066.876mil|Location2.X=1613.834mil|Location1.Y=1927.213mil|Location2.Y=2474.171mil|Absolute=True">Fabrication Testpoint Usage: Net RAD_M0 - Missing required testpoint</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1198.831mil|Location2.X=1613.834mil|Location1.Y=1942.6mil|Location2.Y=2357.604mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1198.831mil|Location2.X=1613.834mil|Location1.Y=1942.6mil|Location2.Y=2357.604mil|Absolute=True">Fabrication Testpoint Usage: Net RAD_M1 - Missing required testpoint</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1141.61mil|Location2.X=1613.834mil|Location1.Y=1652.961mil|Location2.Y=2125.185mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1141.61mil|Location2.X=1613.834mil|Location1.Y=1652.961mil|Location2.Y=2125.185mil|Absolute=True">Fabrication Testpoint Usage: Net UART_COMMS_RX - Missing required testpoint</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1141.61mil|Location2.X=1613.834mil|Location1.Y=1752.174mil|Location2.Y=2224.398mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1141.61mil|Location2.X=1613.834mil|Location1.Y=1752.174mil|Location2.Y=2224.398mil|Absolute=True">Fabrication Testpoint Usage: Net UART_COMMS_TX - Missing required testpoint</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID4UIPKCEQ42O0NOWOGAA1DOFUGJFCSUEHKOMJKNJDJOZ4FESUEPWN"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Assembly Testpoint Usage (Valid =One Required, Allow multiple per net=No) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=985.482mil|Location2.X=2315.728mil|Location1.Y=1017.957mil|Location2.Y=2348.203mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=985.482mil|Location2.X=2315.728mil|Location1.Y=1017.957mil|Location2.Y=2348.203mil|Absolute=True">Assembly Testpoint Usage: Net 3V3_CFG - Missing required testpoint</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1315.587mil|Location2.X=2154.642mil|Location1.Y=1030.611mil|Location2.Y=1869.666mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1315.587mil|Location2.X=2154.642mil|Location1.Y=1030.611mil|Location2.Y=1869.666mil|Absolute=True">Assembly Testpoint Usage: Net 5V_RAD - Missing required testpoint</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1107.319mil|Location2.X=1422mil|Location1.Y=1107.659mil|Location2.Y=1422.341mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1107.319mil|Location2.X=1422mil|Location1.Y=1107.659mil|Location2.Y=1422.341mil|Absolute=True">Assembly Testpoint Usage: Net 5V_SYS - Missing required testpoint</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1141.61mil|Location2.X=1613.834mil|Location1.Y=1553.749mil|Location2.Y=2025.973mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1141.61mil|Location2.X=1613.834mil|Location1.Y=1553.749mil|Location2.Y=2025.973mil|Absolute=True">Assembly Testpoint Usage: Net AUX_COMMS - Missing required testpoint</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1107.319mil|Location2.X=3137.5mil|Location1.Y=614.959mil|Location2.Y=2645.14mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1107.319mil|Location2.X=3137.5mil|Location1.Y=614.959mil|Location2.Y=2645.14mil|Absolute=True">Assembly Testpoint Usage: Net GND - Missing required testpoint</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1066.876mil|Location2.X=1613.834mil|Location1.Y=1927.213mil|Location2.Y=2474.171mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1066.876mil|Location2.X=1613.834mil|Location1.Y=1927.213mil|Location2.Y=2474.171mil|Absolute=True">Assembly Testpoint Usage: Net RAD_M0 - Missing required testpoint</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1198.831mil|Location2.X=1613.834mil|Location1.Y=1942.6mil|Location2.Y=2357.604mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1198.831mil|Location2.X=1613.834mil|Location1.Y=1942.6mil|Location2.Y=2357.604mil|Absolute=True">Assembly Testpoint Usage: Net RAD_M1 - Missing required testpoint</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1141.61mil|Location2.X=1613.834mil|Location1.Y=1652.961mil|Location2.Y=2125.185mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1141.61mil|Location2.X=1613.834mil|Location1.Y=1652.961mil|Location2.Y=2125.185mil|Absolute=True">Assembly Testpoint Usage: Net UART_COMMS_RX - Missing required testpoint</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1141.61mil|Location2.X=1613.834mil|Location1.Y=1752.174mil|Location2.Y=2224.398mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1141.61mil|Location2.X=1613.834mil|Location1.Y=1752.174mil|Location2.Y=2224.398mil|Absolute=True">Assembly Testpoint Usage: Net UART_COMMS_TX - Missing required testpoint</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDOHS0EWFKOLZZK4G4EPX20RJV5CN14OYKURAKJRP5FHVCRXPHPGLH"><h2>Waived Violations</h2></a><a name="ID2EHBMUC05T0SVPTMGQWB4JZCBN5WBOV5P0YZZJEXOLX3E35QM"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="waived">Board Clearance Constraint (Gap=0mm) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3181.801mil|Location2.X=3203.051mil|Location1.Y=1402.275mil|Location2.Y=1443.185mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3181.801mil|Location2.X=3203.051mil|Location1.Y=1402.275mil|Location2.Y=1443.185mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.131mm &lt; 0.508mm) Between Board Edge And Track (12.495mm,10.987mm)(55.495mm,10.987mm) on Top Overlay </acronym></a><br>Waived by Jose Manuel Arias Toro at 06/12/2026 12:12:57 p. m.<br>El conector SMA integrado en el módulo E22-400T30D sobresale intencionalmente del contorno de PCB3 COMMS para facilitar la conexión del cable coaxial de 50 O. Las violaciones corresponden exclusivamente a líneas de representación del componente en Top Overlay y no a pistas conductoras. Se conserva la restricción de separación entre cobre y borde de la PCB de 0,508 mm. Copiar justificación</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3181.801mil|Location2.X=3203.051mil|Location1.Y=2347.155mil|Location2.Y=2388.065mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3181.801mil|Location2.X=3203.051mil|Location1.Y=2347.155mil|Location2.Y=2388.065mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.131mm &lt; 0.508mm) Between Board Edge And Track (12.495mm,34.987mm)(55.495mm,34.987mm) on Top Overlay </acronym></a><br>Waived by Jose Manuel Arias Toro at 06/12/2026 12:12:57 p. m.<br>El conector SMA integrado en el módulo E22-400T30D sobresale intencionalmente del contorno de PCB3 COMMS para facilitar la conexión del cable coaxial de 50 O. Las violaciones corresponden exclusivamente a líneas de representación del componente en Top Overlay y no a pistas conductoras. Se conserva la restricción de separación entre cobre y borde de la PCB de 0,508 mm. Copiar justificación</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3181.801mil|Location2.X=3203.051mil|Location1.Y=1402.275mil|Location2.Y=1443.185mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3181.801mil|Location2.X=3203.051mil|Location1.Y=1402.275mil|Location2.Y=1443.185mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.131mm &lt; 0.508mm) Between Board Edge And Track (55.495mm,10.987mm)(55.495mm,12.887mm) on Top Overlay </acronym></a><br>Waived by Jose Manuel Arias Toro at 06/12/2026 12:12:57 p. m.<br>El conector SMA integrado en el módulo E22-400T30D sobresale intencionalmente del contorno de PCB3 COMMS para facilitar la conexión del cable coaxial de 50 O. Las violaciones corresponden exclusivamente a líneas de representación del componente en Top Overlay y no a pistas conductoras. Se conserva la restricción de separación entre cobre y borde de la PCB de 0,508 mm. Copiar justificación</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3181.801mil|Location2.X=3203.051mil|Location1.Y=1477.078mil|Location2.Y=1517.988mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3181.801mil|Location2.X=3203.051mil|Location1.Y=1477.078mil|Location2.Y=1517.988mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.131mm &lt; 0.508mm) Between Board Edge And Track (55.495mm,12.887mm)(55.495mm,19.087mm) on Top Overlay </acronym></a><br>Waived by Jose Manuel Arias Toro at 06/12/2026 12:12:57 p. m.<br>El conector SMA integrado en el módulo E22-400T30D sobresale intencionalmente del contorno de PCB3 COMMS para facilitar la conexión del cable coaxial de 50 O. Las violaciones corresponden exclusivamente a líneas de representación del componente en Top Overlay y no a pistas conductoras. Se conserva la restricción de separación entre cobre y borde de la PCB de 0,508 mm. Copiar justificación</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3431.528mil|Location2.X=3480.281mil|Location1.Y=1500.196mil|Location2.Y=1514.53mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3431.528mil|Location2.X=3480.281mil|Location1.Y=1500.196mil|Location2.Y=1514.53mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.508mm) Between Board Edge And Track (55.495mm,12.887mm)(67.995mm,12.887mm) on Top Overlay </acronym></a><br>Waived by Jose Manuel Arias Toro at 06/12/2026 12:12:57 p. m.<br>El conector SMA integrado en el módulo E22-400T30D sobresale intencionalmente del contorno de PCB3 COMMS para facilitar la conexión del cable coaxial de 50 O. Las violaciones corresponden exclusivamente a líneas de representación del componente en Top Overlay y no a pistas conductoras. Se conserva la restricción de separación entre cobre y borde de la PCB de 0,508 mm. Copiar justificación</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3181.801mil|Location2.X=3203.051mil|Location1.Y=1721.172mil|Location2.Y=1762.082mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3181.801mil|Location2.X=3203.051mil|Location1.Y=1721.172mil|Location2.Y=1762.082mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.131mm &lt; 0.508mm) Between Board Edge And Track (55.495mm,19.087mm)(55.495mm,34.987mm) on Top Overlay </acronym></a><br>Waived by Jose Manuel Arias Toro at 06/12/2026 12:12:57 p. m.<br>El conector SMA integrado en el módulo E22-400T30D sobresale intencionalmente del contorno de PCB3 COMMS para facilitar la conexión del cable coaxial de 50 O. Las violaciones corresponden exclusivamente a líneas de representación del componente en Top Overlay y no a pistas conductoras. Se conserva la restricción de separación entre cobre y borde de la PCB de 0,508 mm. Copiar justificación</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3431.528mil|Location2.X=3480.281mil|Location1.Y=1744.29mil|Location2.Y=1758.624mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3431.528mil|Location2.X=3480.281mil|Location1.Y=1744.29mil|Location2.Y=1758.624mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.508mm) Between Board Edge And Track (55.495mm,19.087mm)(67.995mm,19.087mm) on Top Overlay </acronym></a><br>Waived by Jose Manuel Arias Toro at 06/12/2026 12:12:57 p. m.<br>El conector SMA integrado en el módulo E22-400T30D sobresale intencionalmente del contorno de PCB3 COMMS para facilitar la conexión del cable coaxial de 50 O. Las violaciones corresponden exclusivamente a líneas de representación del componente en Top Overlay y no a pistas conductoras. Se conserva la restricción de separación entre cobre y borde de la PCB de 0,508 mm. Copiar justificación</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3669.81mil|Location2.X=3718.563mil|Location1.Y=1622.243mil|Location2.Y=1636.577mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\PCB3_COMMS\COMMS.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3669.81mil|Location2.X=3718.563mil|Location1.Y=1622.243mil|Location2.Y=1636.577mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.508mm) Between Board Edge And Track (67.995mm,12.887mm)(67.995mm,19.087mm) on Top Overlay </acronym></a><br>Waived by Jose Manuel Arias Toro at 06/12/2026 12:12:57 p. m.<br>El conector SMA integrado en el módulo E22-400T30D sobresale intencionalmente del contorno de PCB3 COMMS para facilitar la conexión del cable coaxial de 50 O. Las violaciones corresponden exclusivamente a líneas de representación del componente en Top Overlay y no a pistas conductoras. Se conserva la restricción de separación entre cobre y borde de la PCB de 0,508 mm. Copiar justificación</td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>
