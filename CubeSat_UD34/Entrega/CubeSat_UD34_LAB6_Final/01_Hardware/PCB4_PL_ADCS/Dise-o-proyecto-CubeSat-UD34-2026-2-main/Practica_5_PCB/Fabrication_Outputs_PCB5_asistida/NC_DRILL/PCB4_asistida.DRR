@@ -1,0 +1,20 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: PCB4_asistida.PcbDoc   2/12/2026  6:56:45 p. m.
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII Plated RoundHoles File : PCB4_asistida-Plated.TXT
+ASCII Non-Plated RoundHoles File : PCB4_asistida-NonPlated.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      0.13mm (5mil)                                             Round             12        PTH        31.04mm (1.22inch)
+T2      0.2mm (8mil)                                              Round             6         PTH        24.36mm (0.96inch)
+T3      0.3mm (12mil)                                             Round             103       PTH        718.58mm (28.29inch)
+T4      0.6mm (24mil)                                             Round             84        PTH        584.16mm (23.00inch)
+T5      1.02mm (40mil)                                            Round             52        PTH        191.02mm (7.52inch)
+T6      3.2mm (126mil)                                            Round             4         NPTH       289.27mm (11.39inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              261
+
+Total Processing Time (hh:mm:ss) : 00:00:00

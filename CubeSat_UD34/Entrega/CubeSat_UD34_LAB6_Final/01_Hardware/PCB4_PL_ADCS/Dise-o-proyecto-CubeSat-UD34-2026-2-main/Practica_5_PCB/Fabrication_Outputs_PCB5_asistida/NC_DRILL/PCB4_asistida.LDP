@@ -1,0 +1,3 @@
+Layer Pairs Export File for PCB: C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\Archivos principales proyecto\PCB4_asistida.PcbDoc
+LayersSetName=Top_Bot_Plated_Thru_Holes|DrillFile=pcb4_asistida-plated.txt|DrillLayers=gtl,gp1,gp2,gbl
+LayersSetName=Top_Bot_NonPlated_Thru_Holes|DrillFile=pcb4_asistida-nonplated.txt|DrillLayers=gtl,gp1,gp2,gbl

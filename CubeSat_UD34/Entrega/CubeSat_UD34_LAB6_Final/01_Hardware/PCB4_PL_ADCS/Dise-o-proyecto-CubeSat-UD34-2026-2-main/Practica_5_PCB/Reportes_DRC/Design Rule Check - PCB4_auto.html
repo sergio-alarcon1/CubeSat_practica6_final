@@ -1,0 +1,761 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD26\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">2/12/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">2:22:17 a. m.</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:02</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc" class="file"><acronym title="C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc">C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">119</td></tr>
+</table>
+</td>
+</table><a name="IDJW4C1DAIQNMRPNQOGOXMVA5VSHTQZCWCBQNNKNH5TSCZ0M4KQBVO"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID4XJQLYCB4RYTP451O3PR3UMOFKXL43YPQADHJSFFXYL4PMWQYYND">Clearance Constraint (Gap=29.528mil) (InNet('DVP_PIXCLK') And Not InComponent('U2') And Not InComponent('J1_PC104') And Not InComponent('U4_LEVEL_SHIFTER') And Not IsVia),(Not IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDFNGHED2ERQDIOSG4V32KJ55CVNIITG5A5YAVIUN2IMNYBR3E0LAJ">Clearance Constraint (Gap=5.984mil) (All),(Not IsPad and Not InComponent('U1_IMU'))</a></td>
+<td class="column2">6</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDSWIDL1B5ARTHDRMEMFH5PJZAFIPHDW5C4435ZECFKNBJXC010PDE">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">1</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID5I3CUNJYO3TYJ12COUUZY4Y0MJ01ST0S4VTGAHINZAW0FRTVZ3C">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">54</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDT5LYK2TC2SAYP0EVECAMQBVUJPBNBB4LBSE1TCHN1AV4WIEOCZK">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID30VMHS0ZU5OWN5DPPYCM5F3EYJZPWBSGFNIU41DBDBIEIEK3IT1F">Width Constraint (Min=20.079mil) (Max=50mil) (Preferred=29.921mil) (InNetClass('MOTOR_LINES'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDRWY12U5GZ5CENT4QFEHNJOP14N23HDEKUR2N50BO4FGS4RMJICOL">Width Constraint (Min=5.984mil) (Max=30mil) (Preferred=10mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDSHLZCZMEWN5TDMQ01Z2GI3DD3IHMQFQFNHHW2CKY2YYFCUX2ZR">Width Constraint (Min=12mil) (Max=50mil) (Preferred=25.197mil) (InNetClass('POWER_NETS'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDS5I5LPAFINLVKBV1UZ5FNK25BIC15FX1EXQCOYGKCT0X00EFRE5M">Width Constraint (Min=9.842mil) (Max=11.811mil) (Preferred=9.842mil) (InNet('DVP_PIXCLK') Or InNet('DVP_HSYNC') Or InNet('DVP_VSYNC') Or InNet('DVP_D0') Or InNet('DVP_D1') Or InNet('DVP_D2') Or InNet('DVP_D3') Or InNet('DVP_D4') Or InNet('DVP_D5') Or InNet('DVP_D6') Or InNet('DVP_D7') Or InNet('DVP_D8') Or InNet('DVP_D9') Or InNet('DVP_D10') Or InNet('DVP_D11') Or InNet('SPI_IMU_SCK'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDIZB3I3XWYFFFIPL35KZFGH1L4NZ2WEF3P4WUJWDOUIQXIZQA1ISF">Width Constraint (Min=5.906mil) (Max=14.961mil) (Preferred=9.842mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDOJCE4JAXOYCMJQMD4FNGXMEB0LGPKWBREUIYDOK1TYGIRIR2PHNI">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDQS4YUFFYYEP4CT3OKWDNTFVF5KCCJQWJR53AC2IA5UXZQL2OSMSL">Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDOIJVKYUYSJNDJCIGK04KCADJPLLXWUDPACJOZIGGRXWVXWNN0RZK">Minimum Annular Ring (Minimum=3.9mil) (InComponent('U1_MTQ_X') Or InComponent('U2_MTQ_Y') Or InComponent('U3_MTQ_Z'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDWHIL0LBQDNZQH2BHGLGWZVM04K0FUXIBOQPAR3JSTGZWNOCDGWDH">Minimum Annular Ring (Minimum=5.906mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDRQYQAXXYTLNLBMACU5ESMCUX44UQWPFO3L2CUHTWSFVUJBWCHTG">Hole Size Constraint (Min=4.921mil) (Max=137.795mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDTREGK4YHRHOOJ5TLTIL2R4G3CBBXPBPIWOL5QIPXGYX2FI0ARWHM">Hole Size Constraint (Min=3.9mil) (Max=137mil) (Footprint = 'SON50P200X200X80-9N')</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDWTZSABAUBPIYDHD320RDWZZ2ZLE102EXTVS0G5FA1ZZ0MIQOAGMF">Hole To Hole Clearance (Gap=10mil) (All),(All)</a></td>
+<td class="column2">1</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDRLICGAFCOBZAHHVGIBULLVBUZE10DWT1YHF4IAI1U45LWKJVUFXO">Minimum Solder Mask Sliver (Gap=3.937mil) (All),(All)</a></td>
+<td class="column2">32</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDI1OQANV4VCD0KXXLWZYE14FFMDYQBAIR3ZFINPNNNW0ROSVV3HSM">Silk To Solder Mask (Clearance=5.906mil) (IsPad),(All)</a></td>
+<td class="column2">8</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDOAKBVZS0BK4HDC1MLJFLUZBYIHEFUVZVON413FF0HJYM0B3YBHJF">Silk to Silk (Clearance=5.906mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDWEJRZ32PUATQEKZAMK2UN25RFEJPYPRTTOVS0UGW53HD505SE0MC">Net Antennae (Tolerance=0mil) (All)</a></td>
+<td class="column2">10</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDMYFW3LGISOV2JFH5YO2GMYEI2NTJGNCAUQQNF1L5RWIM104ISUJD">Board Clearance Constraint (Gap=0mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXF0DHRDVE1V0EIKZF5YL4JRJHHGUKR0O4IKAVDCRCWHT00R5DIDG">Matched Lengths(Tolerance=78.74mil) (InNetClass('DVP_D[7..0]'))</a></td>
+<td class="column2">7</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDKJEL1XWVYXM2KCBV0CBYXTBVYD3CQD32QSGIJ2JN2EVZQPWNEHY">Room_CMOS (Bounding Region = (2710mil, 2320mil, 3065mil, 2675mil) (False)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDWFJGWA3M1XRELLIZHA33HLVRWB5TRSSLTCSCELJTSQMEKBAVGHL">Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">119</td>
+</tr>
+</table><br><a name="IDFNGHED2ERQDIOSG4V32KJ55CVNIITG5A5YAVIUN2IMNYBR3E0LAJ"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Clearance Constraint (Gap=5.984mil) (All),(Not IsPad and Not InComponent('U1_IMU'))</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3932.505mil|Location2.X=3937.495mil|Location1.Y=4065.221mil|Location2.Y=4070.211mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3932.505mil|Location2.X=3937.495mil|Location1.Y=4065.221mil|Location2.Y=4070.211mil|Absolute=True">Clearance Constraint: (Collision &lt; 5.984mil) Track (2835mil,3167.716mil)(2958mil,3044.716mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3932.505mil|Location2.X=3937.495mil|Location1.Y=4065.221mil|Location2.Y=4070.211mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3932.505mil|Location2.X=3937.495mil|Location1.Y=4065.221mil|Location2.Y=4070.211mil|Absolute=True">Clearance Constraint: (Collision &lt; 5.984mil) Track (2835mil,3167.716mil)(2958mil,3044.716mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3932.505mil|Location2.X=3937.495mil|Location1.Y=4065.221mil|Location2.Y=4070.211mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3932.505mil|Location2.X=3937.495mil|Location1.Y=4065.221mil|Location2.Y=4070.211mil|Absolute=True">Clearance Constraint: (Collision &lt; 5.984mil) Between Track (2835mil,3167.716mil)(2958mil,3044.716mil) on Bottom Layer And Track (2935mil,2652mil)(2935mil,3167.716mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3932.505mil|Location2.X=3937.495mil|Location1.Y=4065.221mil|Location2.Y=4070.211mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3932.505mil|Location2.X=3937.495mil|Location1.Y=4065.221mil|Location2.Y=4070.211mil|Absolute=True">Clearance Constraint: (Collision &lt; 5.984mil) Track (2935mil,2652mil)(2935mil,3167.716mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3932.505mil|Location2.X=3937.495mil|Location1.Y=4065.221mil|Location2.Y=4070.211mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3932.505mil|Location2.X=3937.495mil|Location1.Y=4065.221mil|Location2.Y=4070.211mil|Absolute=True">Clearance Constraint: (Collision &lt; 5.984mil) Track (2935mil,2652mil)(2935mil,3167.716mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3932.505mil|Location2.X=3937.495mil|Location1.Y=4065.221mil|Location2.Y=4070.211mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3932.505mil|Location2.X=3937.495mil|Location1.Y=4065.221mil|Location2.Y=4070.211mil|Absolute=True">Clearance Constraint: (Collision &lt; 5.984mil) Track (2935mil,2652mil)(2935mil,3167.716mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDSWIDL1B5ARTHDRMEMFH5PJZAFIPHDW5C4435ZECFKNBJXC010PDE"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Short-Circuit Constraint (Allowed=No) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3920.388mil|Location2.X=3949.612mil|Location1.Y=4053.104mil|Location2.Y=4082.328mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3920.388mil|Location2.X=3949.612mil|Location1.Y=4053.104mil|Location2.Y=4082.328mil|Absolute=True">Short-Circuit Constraint: Between Track (2835mil,3167.716mil)(2958mil,3044.716mil) on Bottom Layer And Track (2935mil,2652mil)(2935mil,3167.716mil) on Bottom Layer Location : [X = 3935mil][Y = 4067.716mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID5I3CUNJYO3TYJ12COUUZY4Y0MJ01ST0S4VTGAHINZAW0FRTVZ3C"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Un-Routed Net Constraint ( (All) )</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2817.473mil|Location2.X=3435mil|Location1.Y=2885.783mil|Location2.Y=4267.716mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2817.473mil|Location2.X=3435mil|Location1.Y=2885.783mil|Location2.Y=4267.716mil|Absolute=True">Un-Routed Net Constraint: Net MTQ_IN1_X Between Arc (1875mil,1985mil) on Top Layer And Pad J1_PC104-36(2335mil,3167.716mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2689.37mil|Location2.X=2992.98mil|Location1.Y=2376.378mil|Location2.Y=3062.73mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2689.37mil|Location2.X=2992.98mil|Location1.Y=2376.378mil|Location2.Y=3062.73mil|Absolute=True">Un-Routed Net Constraint: Net CAM_VSYNC_1V8 Between Pad U2-E2(1789.37mil,1476.378mil) on Top Layer And Arc (1875mil,1985mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1932.076mil|Location2.X=3017.28mil|Location1.Y=2436.158mil|Location2.Y=3080.875mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1932.076mil|Location2.X=3017.28mil|Location1.Y=2436.158mil|Location2.Y=3080.875mil|Absolute=True">Un-Routed Net Constraint: Net MTQ_IN1_X Between Via (1032.076mil,1536.158mil) from Top Layer to Bottom Layer And Arc (1875mil,1985mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2803.384mil|Location2.X=3966.024mil|Location1.Y=2888.687mil|Location2.Y=3522.1mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2803.384mil|Location2.X=3966.024mil|Location1.Y=2888.687mil|Location2.Y=3522.1mil|Absolute=True">Un-Routed Net Constraint: Net CAM_VSYNC_1V8 Between Arc (1875mil,1985mil) on Top Layer And Via (2866.024mil,2422.1mil) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2757.638mil|Location2.X=2825.669mil|Location1.Y=3124.449mil|Location2.Y=3225.669mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2757.638mil|Location2.X=2825.669mil|Location1.Y=3124.449mil|Location2.Y=3225.669mil|Absolute=True">Un-Routed Net Constraint: Net +3.3V_REG Between Pad U1_IMU-8(1764.528mil,2135.768mil) on Top Layer And Pad C_IMU_VDDIO-1(1805mil,2205mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3482.402mil|Location2.X=3700.669mil|Location1.Y=2424.331mil|Location2.Y=2469.843mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3482.402mil|Location2.X=3700.669mil|Location1.Y=2424.331mil|Location2.Y=2469.843mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U1_CAM_PWR-2(2507.796mil,1460mil) on Top Layer And Pad C_IN2-2(2680mil,1445mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1986.507mil|Location2.X=2211.929mil|Location1.Y=1726.717mil|Location2.Y=1792.409mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1986.507mil|Location2.X=2211.929mil|Location1.Y=1726.717mil|Location2.Y=1792.409mil|Absolute=True">Un-Routed Net Constraint: Net V3P3 Between Pad U4_BLDC-15(1025mil,735mil) on Top Layer And Pad C_V3P3-1(1195mil,777.44mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3641.875mil|Location2.X=3755.669mil|Location1.Y=3588.937mil|Location2.Y=3666.697mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3641.875mil|Location2.X=3755.669mil|Location1.Y=3588.937mil|Location2.Y=3666.697mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U3_LEVEL_SHIFTER-11(2650.158mil,2628.204mil) on Top Layer And Pad C_VCCB-2(2735mil,2609.606mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3012.519mil|Location2.X=3122.795mil|Location1.Y=2384.567mil|Location2.Y=2429.095mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3012.519mil|Location2.X=3122.795mil|Location1.Y=2384.567mil|Location2.Y=2429.095mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U2-G8(2025.59mil,1397.638mil) on Top Layer And Pad C_VDD1-2(2110mil,1417.284mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1654.331mil|Location2.X=1822.755mil|Location1.Y=2250.119mil|Location2.Y=2318.662mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1654.331mil|Location2.X=1822.755mil|Location1.Y=2250.119mil|Location2.Y=2318.662mil|Absolute=True">Un-Routed Net Constraint: Net VBAT Between Pad C_VM_Y-1(675mil,1270.788mil) on Top Layer And Pad U2_MTQ_Y-1(806.22mil,1311.182mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1654.331mil|Location2.X=1822.755mil|Location1.Y=2244.646mil|Location2.Y=2340.669mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1654.331mil|Location2.X=1822.755mil|Location1.Y=2244.646mil|Location2.Y=2340.669mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad C_VM_Y-2(675mil,1320mil) on Top Layer And Pad U2_MTQ_Y-4(806.22mil,1252.126mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1694.331mil|Location2.X=1847.755mil|Location1.Y=1598.937mil|Location2.Y=1642.008mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1694.331mil|Location2.X=1847.755mil|Location1.Y=1598.937mil|Location2.Y=1642.008mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad C_VM_Z-2(715mil,619.606mil) on Bottom Layer And Pad U3_MTQ_Z-4(831.22mil,634.528mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3302.677mil|Location2.X=3492.468mil|Location1.Y=2218.149mil|Location2.Y=2282.673mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3302.677mil|Location2.X=3492.468mil|Location1.Y=2218.149mil|Location2.Y=2282.673mil|Absolute=True">Un-Routed Net Constraint: Net +2.8V_REG Between Pad Reg_-2(2325mil,1237.716mil) on Bottom Layer And Pad Regulador-2(2463mil,1272.204mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3433.532mil|Location2.X=3533.19mil|Location1.Y=2312.918mil|Location2.Y=2469.843mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3433.532mil|Location2.X=3533.19mil|Location1.Y=2312.918mil|Location2.Y=2469.843mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad Regulador-4(2463mil,1323.386mil) on Bottom Layer And Pad U1_CAM_PWR-2(2507.796mil,1460mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3607.532mil|Location2.X=3666.468mil|Location1.Y=2261.735mil|Location2.Y=2333.854mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3607.532mil|Location2.X=3666.468mil|Location1.Y=2261.735mil|Location2.Y=2333.854mil|Absolute=True">Un-Routed Net Constraint: Net +3.3V_SW_CAM Between Pad Regulador-7(2637mil,1272.204mil) on Bottom Layer And Pad Regulador-5(2637mil,1323.386mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3457mil|Location2.X=3737mil|Location1.Y=2172mil|Location2.Y=2372.204mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3457mil|Location2.X=3737mil|Location1.Y=2172mil|Location2.Y=2372.204mil|Absolute=True">Un-Routed Net Constraint: Net +3.3V_SW_CAM Between Track (2557mil,1272mil)(2582.386mil,1246.614mil) on Bottom Layer And Pad Regulador-7(2637mil,1272.204mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3482.402mil|Location2.X=3727.905mil|Location1.Y=2278.374mil|Location2.Y=2444.253mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3482.402mil|Location2.X=3727.905mil|Location1.Y=2278.374mil|Location2.Y=2444.253mil|Absolute=True">Un-Routed Net Constraint: Net +3.3V_REG Between Pad U1_CAM_PWR-1(2507.796mil,1434.41mil) on Top Layer And Via (2692mil,1314.28mil) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3285mil|Location2.X=3532.204mil|Location1.Y=2357.41mil|Location2.Y=2560mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3285mil|Location2.X=3532.204mil|Location1.Y=2357.41mil|Location2.Y=2560mil|Absolute=True">Un-Routed Net Constraint: Net +3.3V_SW_CAM Between Track (2385mil,1457.41mil)(2408mil,1434.41mil) on Top Layer And Pad U1_CAM_PWR-5(2432.204mil,1460mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2718.268mil|Location2.X=2751.732mil|Location1.Y=3032.913mil|Location2.Y=3055.551mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2718.268mil|Location2.X=2751.732mil|Location1.Y=3032.913mil|Location2.Y=3055.551mil|Absolute=True">Un-Routed Net Constraint: Net +3.3V_REG Between Pad U1_IMU-2(1725.158mil,2044.232mil) on Top Layer And Pad U1_IMU-3(1744.842mil,2044.232mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2737.952mil|Location2.X=2782.245mil|Location1.Y=3032.913mil|Location2.Y=3077.206mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2737.952mil|Location2.X=2782.245mil|Location1.Y=3032.913mil|Location2.Y=3077.206mil|Absolute=True">Un-Routed Net Constraint: Net +3.3V_REG Between Pad U1_IMU-3(1744.842mil,2044.232mil) on Top Layer And Pad U1_IMU-5(1770.926mil,2070.316mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2757.638mil|Location2.X=2782.245mil|Location1.Y=3063.426mil|Location2.Y=3147.087mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2757.638mil|Location2.X=2782.245mil|Location1.Y=3063.426mil|Location2.Y=3147.087mil|Absolute=True">Un-Routed Net Constraint: Net +3.3V_REG Between Pad U1_IMU-8(1764.528mil,2135.768mil) on Top Layer And Pad U1_IMU-5(1770.926mil,2070.316mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2759.607mil|Location2.X=2782.245mil|Location1.Y=3083.11mil|Location2.Y=3116.576mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2759.607mil|Location2.X=2782.245mil|Location1.Y=3083.11mil|Location2.Y=3116.576mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U1_IMU-6(1770.926mil,2090mil) on Top Layer And Pad U1_IMU-7(1770.926mil,2109.686mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2670.926mil|Location2.X=2981.606mil|Location1.Y=3009.686mil|Location2.Y=3332.394mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2670.926mil|Location2.X=2981.606mil|Location1.Y=3009.686mil|Location2.Y=3332.394mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U1_IMU-7(1770.926mil,2109.686mil) on Top Layer And Track (1854.212mil,2205mil)(1881.606mil,2232.394mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1630.094mil|Location2.X=1816.535mil|Location1.Y=2538.586mil|Location2.Y=2610.398mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1630.094mil|Location2.X=1816.535mil|Location1.Y=2538.586mil|Location2.Y=2610.398mil|Absolute=True">Un-Routed Net Constraint: Net VBAT Between Via (666mil,1574.492mil) from Top Layer to Bottom Layer And Pad U1_MTQ_X-1(800mil,1549.686mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1783.465mil|Location2.X=1994.409mil|Location1.Y=2483.15mil|Location2.Y=2573.434mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1783.465mil|Location2.X=1994.409mil|Location1.Y=2483.15mil|Location2.Y=2573.434mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U1_MTQ_X-4(800mil,1490.63mil) on Top Layer And Via (958.504mil,1537.528mil) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1861.025mil|Location2.X=1900.315mil|Location1.Y=2303.702mil|Location2.Y=2557.166mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1861.025mil|Location2.X=1900.315mil|Location1.Y=2303.702mil|Location2.Y=2557.166mil|Absolute=True">Un-Routed Net Constraint: Net +3.3V_REG Between Pad U1_MTQ_X-8(877.56mil,1549.686mil) on Top Layer And Pad U2_MTQ_Y-8(883.78mil,1311.182mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1861.025mil|Location2.X=1959.906mil|Location1.Y=2542.206mil|Location2.Y=2641.398mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1861.025mil|Location2.X=1959.906mil|Location1.Y=2542.206mil|Location2.Y=2641.398mil|Absolute=True">Un-Routed Net Constraint: Net +3.3V_REG Between Pad U1_MTQ_X-8(877.56mil,1549.686mil) on Top Layer And Via (924mil,1605.492mil) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2122.284mil|Location2.X=2177.402mil|Location1.Y=3714.369mil|Location2.Y=3736.023mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2122.284mil|Location2.X=2177.402mil|Location1.Y=3714.369mil|Location2.Y=3736.023mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U2_MAG-11(1130.158mil,2725.196mil) on Top Layer And Pad U2_MAG-9(1169.528mil,2725.196mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2015.602mil|Location2.X=2100.631mil|Location1.Y=3696.654mil|Location2.Y=3779.905mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2015.602mil|Location2.X=2100.631mil|Location1.Y=3696.654mil|Location2.Y=3779.905mil|Absolute=True">Un-Routed Net Constraint: Net +3.3V_REG Between Via (1051.508mil,2744mil) from Top Layer to Bottom Layer And Pad U2_MAG-13(1089.804mil,2704.528mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2122.284mil|Location2.X=2177.402mil|Location1.Y=3613.977mil|Location2.Y=3635.631mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2122.284mil|Location2.X=2177.402mil|Location1.Y=3613.977mil|Location2.Y=3635.631mil|Absolute=True">Un-Routed Net Constraint: Net +3.3V_REG Between Pad U2_MAG-2(1130.158mil,2624.804mil) on Top Layer And Pad U2_MAG-4(1169.528mil,2624.804mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2161.654mil|Location2.X=2272.439mil|Location1.Y=3580.55mil|Location2.Y=3652.361mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2161.654mil|Location2.X=2272.439mil|Location1.Y=3580.55mil|Location2.Y=3652.361mil|Absolute=True">Un-Routed Net Constraint: Net +3.3V_REG Between Pad U2_MAG-4(1169.528mil,2624.804mil) on Top Layer And Via (1236.534mil,2616.456mil) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2154.095mil|Location2.X=2225.905mil|Location1.Y=3714.369mil|Location2.Y=3846.535mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2154.095mil|Location2.X=2225.905mil|Location1.Y=3714.369mil|Location2.Y=3846.535mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U2_MAG-9(1169.528mil,2725.196mil) on Top Layer And Via (1190mil,2810.63mil) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2776.299mil|Location2.X=2858.361mil|Location1.Y=2258.622mil|Location2.Y=2528.819mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2776.299mil|Location2.X=2858.361mil|Location1.Y=2258.622mil|Location2.Y=2528.819mil|Absolute=True">Un-Routed Net Constraint: Net I2C_SCL_1V8 Between Pad U2-D2(1789.37mil,1515.748mil) on Top Layer And Via (1832.456mil,1284.528mil) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2623.622mil|Location2.X=2841.811mil|Location1.Y=2357.639mil|Location2.Y=2528.819mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2623.622mil|Location2.X=2841.811mil|Location1.Y=2357.639mil|Location2.Y=2528.819mil|Absolute=True">Un-Routed Net Constraint: Net I2C_SDA_1V8 Between Via (1649.528mil,1383.544mil) from Top Layer to Bottom Layer And Pad U2-D3(1828.74mil,1515.748mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2815.669mil|Location2.X=3925.519mil|Location1.Y=2463.307mil|Location2.Y=3337.398mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2815.669mil|Location2.X=3925.519mil|Location1.Y=2463.307mil|Location2.Y=3337.398mil|Absolute=True">Un-Routed Net Constraint: Net CAM_PIXCLK_1V8 Between Pad U2-E3(1828.74mil,1476.378mil) on Top Layer And Via (2899.614mil,2311.492mil) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2894.409mil|Location2.X=2999.291mil|Location1.Y=2423.937mil|Location2.Y=2450.079mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2894.409mil|Location2.X=2999.291mil|Location1.Y=2423.937mil|Location2.Y=2450.079mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U2-F5(1907.48mil,1437.008mil) on Top Layer And Pad U2-F7(1986.22mil,1437.008mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2973.149mil|Location2.X=3038.661mil|Location1.Y=2384.567mil|Location2.Y=2450.079mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2973.149mil|Location2.X=3038.661mil|Location1.Y=2384.567mil|Location2.Y=2450.079mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U2-F7(1986.22mil,1437.008mil) on Top Layer And Pad U2-G8(2025.59mil,1397.638mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2776.299mil|Location2.X=3581.669mil|Location1.Y=2384.567mil|Location2.Y=3440.289mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2776.299mil|Location2.X=3581.669mil|Location1.Y=2384.567mil|Location2.Y=3440.289mil|Absolute=True">Un-Routed Net Constraint: Net CAM_D5 Between Pad U2-G2(1789.37mil,1397.638mil) on Top Layer And Pad U3_LEVEL_SHIFTER-7(2573.386mil,2401.796mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2815.669mil|Location2.X=3624.881mil|Location1.Y=2384.567mil|Location2.Y=3348.398mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2815.669mil|Location2.X=3624.881mil|Location1.Y=2384.567mil|Location2.Y=3348.398mil|Absolute=True">Un-Routed Net Constraint: Net CAM_D6 Between Pad U2-G3(1828.74mil,1397.638mil) on Top Layer And Via (2598.976mil,2322.492mil) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2855.039mil|Location2.X=3632.849mil|Location1.Y=2384.567mil|Location2.Y=3440.289mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2855.039mil|Location2.X=3632.849mil|Location1.Y=2384.567mil|Location2.Y=3440.289mil|Absolute=True">Un-Routed Net Constraint: Net CAM_D7 Between Pad U2-G4(1868.11mil,1397.638mil) on Top Layer And Pad U3_LEVEL_SHIFTER-9(2624.566mil,2401.796mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3249mil|Location2.X=3545.434mil|Location1.Y=3639.394mil|Location2.Y=3728.204mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3249mil|Location2.X=3545.434mil|Location1.Y=3639.394mil|Location2.Y=3728.204mil|Absolute=True">Un-Routed Net Constraint: Net +3.3V_REG Between Track (2349mil,2739.394mil)(2349mil,2793.508mil) on Top Layer And Pad U3_LEVEL_SHIFTER-19(2445.434mil,2628.204mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3437.151mil|Location2.X=3525.414mil|Location1.Y=3286.488mil|Location2.Y=3440.289mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3437.151mil|Location2.X=3525.414mil|Location1.Y=3286.488mil|Location2.Y=3440.289mil|Absolute=True">Un-Routed Net Constraint: Net +1.8V_DIG Between Pad U3_LEVEL_SHIFTER-2(2445.434mil,2401.796mil) on Top Layer And Via (2489.508mil,2322.394mil) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1616mil|Location2.X=1931.22mil|Location1.Y=1418.623mil|Location2.Y=1675.472mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1616mil|Location2.X=1931.22mil|Location1.Y=1418.623mil|Location2.Y=1675.472mil|Absolute=True">Un-Routed Net Constraint: Net VBAT Between Track (715mil,519.624mil)(716mil,518.624mil) on Bottom Layer And Pad U3_MTQ_Z-1(831.22mil,575.472mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1808.78mil|Location2.X=2127.394mil|Location1.Y=1475.472mil|Location2.Y=1647mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1808.78mil|Location2.X=2127.394mil|Location1.Y=1475.472mil|Location2.Y=1647mil|Absolute=True">Un-Routed Net Constraint: Net +3.3V_REG Between Pad U3_MTQ_Z-8(908.78mil,575.472mil) on Bottom Layer And Track (1000mil,519.606mil)(1027.394mil,547mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1760.099mil|Location2.X=1837.085mil|Location1.Y=1803.489mil|Location2.Y=1999.189mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1760.099mil|Location2.X=1837.085mil|Location1.Y=1803.489mil|Location2.Y=1999.189mil|Absolute=True">Un-Routed Net Constraint: Net VBAT Between Pad U4_BLDC-11(798.592mil,811.772mil) on Top Layer And Pad U4_BLDC-4(798.592mil,990.906mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1680.094mil|Location2.X=1837.085mil|Location1.Y=1665.208mil|Location2.Y=1743.283mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1680.094mil|Location2.X=1837.085mil|Location1.Y=1665.208mil|Location2.Y=1743.283mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Via (716mil,701.114mil) from Top Layer to Bottom Layer And Pad U4_BLDC-14(798.592mil,735mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1986.507mil|Location2.X=2063.493mil|Location1.Y=1854.669mil|Location2.Y=2075.961mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1986.507mil|Location2.X=2063.493mil|Location1.Y=1854.669mil|Location2.Y=2075.961mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U4_BLDC-20(1025mil,862.952mil) on Top Layer And Pad U4_BLDC-28(1025mil,1067.678mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1986.507mil|Location2.X=2199.133mil|Location1.Y=1796.655mil|Location2.Y=1871.235mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1986.507mil|Location2.X=2199.133mil|Location1.Y=1796.655mil|Location2.Y=1871.235mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U4_BLDC-20(1025mil,862.952mil) on Top Layer And Via (1163.228mil,832.56mil) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1680.094mil|Location2.X=1837.085mil|Location1.Y=1982.623mil|Location2.Y=2225.186mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1680.094mil|Location2.X=1837.085mil|Location1.Y=1982.623mil|Location2.Y=2225.186mil|Absolute=True">Un-Routed Net Constraint: Net VBAT Between Via (716mil,1189.28mil) from Top Layer to Bottom Layer And Pad U4_BLDC-4(798.592mil,990.906mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3828.465mil|Location2.X=4053.441mil|Location1.Y=3554.711mil|Location2.Y=3774.881mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3828.465mil|Location2.X=4053.441mil|Location1.Y=3554.711mil|Location2.Y=3774.881mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Via (2864.37mil,2738.976mil) from Top Layer to Bottom Layer And Pad U4_LEVEL_SHIFTER-11(3045.158mil,2593.204mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3869.057mil|Location2.X=3920.867mil|Location1.Y=3554.711mil|Location2.Y=3852.307mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3869.057mil|Location2.X=3920.867mil|Location1.Y=3554.711mil|Location2.Y=3852.307mil|Absolute=True">Un-Routed Net Constraint: Net DVP_PIXCLK Between Pad U4_LEVEL_SHIFTER-17(2891.614mil,2593.204mil) on Top Layer And Via (2894.962mil,2826.402mil) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3644mil|Location2.X=3940.434mil|Location1.Y=3404.624mil|Location2.Y=3693.204mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3644mil|Location2.X=3940.434mil|Location1.Y=3404.624mil|Location2.Y=3693.204mil|Absolute=True">Un-Routed Net Constraint: Net +3.3V_REG Between Track (2735mil,2513.624mil)(2744mil,2504.624mil) on Top Layer And Pad U4_LEVEL_SHIFTER-19(2840.434mil,2593.204mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3740.434mil|Location2.X=3967.394mil|Location1.Y=3266.796mil|Location2.Y=3377mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3740.434mil|Location2.X=3967.394mil|Location1.Y=3266.796mil|Location2.Y=3377mil|Absolute=True">Un-Routed Net Constraint: Net +1.8V_DIG Between Pad U4_LEVEL_SHIFTER-2(2840.434mil,2366.796mil) on Top Layer And Track (2840mil,2249.606mil)(2867.394mil,2277mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2864mil|Location2.X=3075mil|Location1.Y=2571.366mil|Location2.Y=2733.858mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2864mil|Location2.X=3075mil|Location1.Y=2571.366mil|Location2.Y=2733.858mil|Absolute=True">Un-Routed Net Constraint: Net +1.8V_DIG Between Via (1964mil,1671.366mil) from Top Layer to Bottom Layer And Track (1974.858mil,1634mil)(1975mil,1633.858mil) on Top Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDWTZSABAUBPIYDHD320RDWZZ2ZLE102EXTVS0G5FA1ZZ0MIQOAGMF"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Hole To Hole Clearance (Gap=10mil) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1856.167mil|Location2.X=1863.833mil|Location1.Y=1379.671mil|Location2.Y=1387.337mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1856.167mil|Location2.X=1863.833mil|Location1.Y=1379.671mil|Location2.Y=1387.337mil|Absolute=True">Hole To Hole Clearance Constraint: (Collision &lt; 10mil) Between Via (860mil,383.504mil) from Top Layer to Bottom Layer And Via (860mil,384mil) from Top Layer to Bottom Layer Pad/Via Touching Holes</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDRLICGAFCOBZAHHVGIBULLVBUZE10DWT1YHF4IAI1U45LWKJVUFXO"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Minimum Solder Mask Sliver (Gap=3.937mil) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1815.222mil|Location2.X=1820.409mil|Location1.Y=2542.959mil|Location2.Y=2548.146mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1815.222mil|Location2.X=1820.409mil|Location1.Y=2542.959mil|Location2.Y=2548.146mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U1_MTQ_X-1(800mil,1549.686mil) on Top Layer And Pad U1_MTQ_X-9(838.78mil,1520.158mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1815.222mil|Location2.X=1820.409mil|Location1.Y=2531.54mil|Location2.Y=2536.727mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1815.222mil|Location2.X=1820.409mil|Location1.Y=2531.54mil|Location2.Y=2536.727mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U1_MTQ_X-2(800mil,1530mil) on Top Layer And Pad U1_MTQ_X-9(838.78mil,1520.158mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1815.222mil|Location2.X=1820.409mil|Location1.Y=2511.856mil|Location2.Y=2517.043mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1815.222mil|Location2.X=1820.409mil|Location1.Y=2511.856mil|Location2.Y=2517.043mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U1_MTQ_X-3(800mil,1510.316mil) on Top Layer And Pad U1_MTQ_X-9(838.78mil,1520.158mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1815.222mil|Location2.X=1820.409mil|Location1.Y=2492.17mil|Location2.Y=2497.357mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1815.222mil|Location2.X=1820.409mil|Location1.Y=2492.17mil|Location2.Y=2497.357mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U1_MTQ_X-4(800mil,1490.63mil) on Top Layer And Pad U1_MTQ_X-9(838.78mil,1520.158mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1857.151mil|Location2.X=1862.338mil|Location1.Y=2492.17mil|Location2.Y=2497.357mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1857.151mil|Location2.X=1862.338mil|Location1.Y=2492.17mil|Location2.Y=2497.357mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U1_MTQ_X-5(877.56mil,1490.63mil) on Top Layer And Pad U1_MTQ_X-9(838.78mil,1520.158mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1857.151mil|Location2.X=1862.338mil|Location1.Y=2511.856mil|Location2.Y=2517.043mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1857.151mil|Location2.X=1862.338mil|Location1.Y=2511.856mil|Location2.Y=2517.043mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U1_MTQ_X-6(877.56mil,1510.316mil) on Top Layer And Pad U1_MTQ_X-9(838.78mil,1520.158mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1857.151mil|Location2.X=1862.338mil|Location1.Y=2531.54mil|Location2.Y=2536.727mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1857.151mil|Location2.X=1862.338mil|Location1.Y=2531.54mil|Location2.Y=2536.727mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U1_MTQ_X-7(877.56mil,1530mil) on Top Layer And Pad U1_MTQ_X-9(838.78mil,1520.158mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1857.151mil|Location2.X=1862.338mil|Location1.Y=2551.029mil|Location2.Y=2556.216mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1857.151mil|Location2.X=1862.338mil|Location1.Y=2551.029mil|Location2.Y=2556.216mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U1_MTQ_X-8(877.56mil,1549.686mil) on Top Layer And Pad U1_MTQ_X-9(838.78mil,1520.158mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2099.021mil|Location2.X=2105.974mil|Location1.Y=3634.021mil|Location2.Y=3641.045mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2099.021mil|Location2.X=2105.974mil|Location1.Y=3634.021mil|Location2.Y=3641.045mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.782mil &lt; 3.937mil) Between Pad U2_MAG-1(1110.472mil,2624.804mil) on Top Layer And Pad U2_MAG-16(1089.804mil,2645.472mil) on Top Layer [Top Solder] Mask Sliver [2.782mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2137.407mil|Location2.X=2142.593mil|Location1.Y=3711.776mil|Location2.Y=3716.963mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2137.407mil|Location2.X=2142.593mil|Location1.Y=3711.776mil|Location2.Y=3716.963mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.936mil (0.1mm) &lt; 3.937mil (0.1mm)) Between Pad U2_MAG-10(1149.842mil,2725.196mil) on Top Layer And Pad U2_MAG-11(1130.158mil,2725.196mil) on Top Layer [Top Solder] Mask Sliver [3.936mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2099.021mil|Location2.X=2106.045mil|Location1.Y=3709.026mil|Location2.Y=3715.979mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2099.021mil|Location2.X=2106.045mil|Location1.Y=3709.026mil|Location2.Y=3715.979mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.782mil &lt; 3.937mil) Between Pad U2_MAG-12(1110.472mil,2725.196mil) on Top Layer And Pad U2_MAG-13(1089.804mil,2704.528mil) on Top Layer [Top Solder] Mask Sliver [2.782mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2076.384mil|Location2.X=2081.571mil|Location1.Y=3672.407mil|Location2.Y=3677.593mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2076.384mil|Location2.X=2081.571mil|Location1.Y=3672.407mil|Location2.Y=3677.593mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.936mil (0.1mm) &lt; 3.937mil (0.1mm)) Between Pad U2_MAG-14(1089.804mil,2684.842mil) on Top Layer And Pad U2_MAG-15(1089.804mil,2665.158mil) on Top Layer [Top Solder] Mask Sliver [3.936mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2137.407mil|Location2.X=2142.593mil|Location1.Y=3611.384mil|Location2.Y=3616.571mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2137.407mil|Location2.X=2142.593mil|Location1.Y=3611.384mil|Location2.Y=3616.571mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.936mil (0.1mm) &lt; 3.937mil (0.1mm)) Between Pad U2_MAG-2(1130.158mil,2624.804mil) on Top Layer And Pad U2_MAG-3(1149.842mil,2624.804mil) on Top Layer [Top Solder] Mask Sliver [3.936mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2175.792mil|Location2.X=2182.816mil|Location1.Y=3632.254mil|Location2.Y=3639.208mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2175.792mil|Location2.X=2182.816mil|Location1.Y=3632.254mil|Location2.Y=3639.208mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.782mil &lt; 3.937mil) Between Pad U2_MAG-4(1169.528mil,2624.804mil) on Top Layer And Pad U2_MAG-5(1190.196mil,2645.472mil) on Top Layer [Top Solder] Mask Sliver [2.782mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2198.429mil|Location2.X=2203.616mil|Location1.Y=3672.407mil|Location2.Y=3677.593mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2198.429mil|Location2.X=2203.616mil|Location1.Y=3672.407mil|Location2.Y=3677.593mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.936mil (0.1mm) &lt; 3.937mil (0.1mm)) Between Pad U2_MAG-6(1190.196mil,2665.158mil) on Top Layer And Pad U2_MAG-7(1190.196mil,2684.842mil) on Top Layer [Top Solder] Mask Sliver [3.936mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2175.792mil|Location2.X=2182.746mil|Location1.Y=3710.792mil|Location2.Y=3717.816mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2175.792mil|Location2.X=2182.746mil|Location1.Y=3710.792mil|Location2.Y=3717.816mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.782mil &lt; 3.937mil) Between Pad U2_MAG-8(1190.196mil,2704.528mil) on Top Layer And Pad U2_MAG-9(1169.528mil,2725.196mil) on Top Layer [Top Solder] Mask Sliver [2.782mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1821.442mil|Location2.X=1826.629mil|Location1.Y=2304.455mil|Location2.Y=2309.642mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1821.442mil|Location2.X=1826.629mil|Location1.Y=2304.455mil|Location2.Y=2309.642mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U2_MTQ_Y-1(806.22mil,1311.182mil) on Top Layer And Pad U2_MTQ_Y-9(845mil,1281.654mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1821.442mil|Location2.X=1826.629mil|Location1.Y=2293.036mil|Location2.Y=2298.223mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1821.442mil|Location2.X=1826.629mil|Location1.Y=2293.036mil|Location2.Y=2298.223mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U2_MTQ_Y-2(806.22mil,1291.496mil) on Top Layer And Pad U2_MTQ_Y-9(845mil,1281.654mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1821.442mil|Location2.X=1826.629mil|Location1.Y=2273.352mil|Location2.Y=2278.539mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1821.442mil|Location2.X=1826.629mil|Location1.Y=2273.352mil|Location2.Y=2278.539mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U2_MTQ_Y-3(806.22mil,1271.812mil) on Top Layer And Pad U2_MTQ_Y-9(845mil,1281.654mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1821.442mil|Location2.X=1826.629mil|Location1.Y=2253.666mil|Location2.Y=2258.853mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1821.442mil|Location2.X=1826.629mil|Location1.Y=2253.666mil|Location2.Y=2258.853mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U2_MTQ_Y-4(806.22mil,1252.126mil) on Top Layer And Pad U2_MTQ_Y-9(845mil,1281.654mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1863.371mil|Location2.X=1868.558mil|Location1.Y=2253.666mil|Location2.Y=2258.853mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1863.371mil|Location2.X=1868.558mil|Location1.Y=2253.666mil|Location2.Y=2258.853mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U2_MTQ_Y-5(883.78mil,1252.126mil) on Top Layer And Pad U2_MTQ_Y-9(845mil,1281.654mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1863.371mil|Location2.X=1868.558mil|Location1.Y=2273.352mil|Location2.Y=2278.539mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1863.371mil|Location2.X=1868.558mil|Location1.Y=2273.352mil|Location2.Y=2278.539mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U2_MTQ_Y-6(883.78mil,1271.812mil) on Top Layer And Pad U2_MTQ_Y-9(845mil,1281.654mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1863.371mil|Location2.X=1868.558mil|Location1.Y=2293.036mil|Location2.Y=2298.223mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1863.371mil|Location2.X=1868.558mil|Location1.Y=2293.036mil|Location2.Y=2298.223mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U2_MTQ_Y-7(883.78mil,1291.496mil) on Top Layer And Pad U2_MTQ_Y-9(845mil,1281.654mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1863.371mil|Location2.X=1868.558mil|Location1.Y=2312.525mil|Location2.Y=2317.712mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1863.371mil|Location2.X=1868.558mil|Location1.Y=2312.525mil|Location2.Y=2317.712mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U2_MTQ_Y-8(883.78mil,1311.182mil) on Top Layer And Pad U2_MTQ_Y-9(845mil,1281.654mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1846.442mil|Location2.X=1851.629mil|Location1.Y=1577.012mil|Location2.Y=1582.199mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1846.442mil|Location2.X=1851.629mil|Location1.Y=1577.012mil|Location2.Y=1582.199mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U3_MTQ_Z-1(831.22mil,575.472mil) on Bottom Layer And Pad U3_MTQ_Z-9(870mil,605mil) on Bottom Layer [Bottom Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1846.442mil|Location2.X=1851.629mil|Location1.Y=1596.698mil|Location2.Y=1601.885mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1846.442mil|Location2.X=1851.629mil|Location1.Y=1596.698mil|Location2.Y=1601.885mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U3_MTQ_Z-2(831.22mil,595.158mil) on Bottom Layer And Pad U3_MTQ_Z-9(870mil,605mil) on Bottom Layer [Bottom Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1846.442mil|Location2.X=1851.629mil|Location1.Y=1616.382mil|Location2.Y=1621.569mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1846.442mil|Location2.X=1851.629mil|Location1.Y=1616.382mil|Location2.Y=1621.569mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U3_MTQ_Z-3(831.22mil,614.842mil) on Bottom Layer And Pad U3_MTQ_Z-9(870mil,605mil) on Bottom Layer [Bottom Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1846.442mil|Location2.X=1851.629mil|Location1.Y=1627.801mil|Location2.Y=1632.988mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1846.442mil|Location2.X=1851.629mil|Location1.Y=1627.801mil|Location2.Y=1632.988mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U3_MTQ_Z-4(831.22mil,634.528mil) on Bottom Layer And Pad U3_MTQ_Z-9(870mil,605mil) on Bottom Layer [Bottom Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1888.371mil|Location2.X=1893.558mil|Location1.Y=1635.871mil|Location2.Y=1641.058mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1888.371mil|Location2.X=1893.558mil|Location1.Y=1635.871mil|Location2.Y=1641.058mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U3_MTQ_Z-5(908.78mil,634.528mil) on Bottom Layer And Pad U3_MTQ_Z-9(870mil,605mil) on Bottom Layer [Bottom Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1888.371mil|Location2.X=1893.558mil|Location1.Y=1616.382mil|Location2.Y=1621.569mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1888.371mil|Location2.X=1893.558mil|Location1.Y=1616.382mil|Location2.Y=1621.569mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U3_MTQ_Z-6(908.78mil,614.842mil) on Bottom Layer And Pad U3_MTQ_Z-9(870mil,605mil) on Bottom Layer [Bottom Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1888.371mil|Location2.X=1893.558mil|Location1.Y=1596.698mil|Location2.Y=1601.885mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1888.371mil|Location2.X=1893.558mil|Location1.Y=1596.698mil|Location2.Y=1601.885mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U3_MTQ_Z-7(908.78mil,595.158mil) on Bottom Layer And Pad U3_MTQ_Z-9(870mil,605mil) on Bottom Layer [Bottom Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1888.371mil|Location2.X=1893.558mil|Location1.Y=1577.012mil|Location2.Y=1582.199mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1888.371mil|Location2.X=1893.558mil|Location1.Y=1577.012mil|Location2.Y=1582.199mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.56mil &lt; 3.937mil) Between Pad U3_MTQ_Z-8(908.78mil,575.472mil) on Bottom Layer And Pad U3_MTQ_Z-9(870mil,605mil) on Bottom Layer [Bottom Solder] Mask Sliver [2.56mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDI1OQANV4VCD0KXXLWZYE14FFMDYQBAIR3ZFINPNNNW0ROSVV3HSM"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=5.906mil) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1673.548mil|Location2.X=1680.704mil|Location1.Y=2056.833mil|Location2.Y=2063.989mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1673.548mil|Location2.X=1680.704mil|Location1.Y=2056.833mil|Location2.Y=2063.989mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.917mil &lt; 5.906mil) Between Pad C_CP-1(685mil,1072.716mil) on Top Layer And Track (677.126mil,1055mil)(692.874mil,1055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.917mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1673.548mil|Location2.X=1680.704mil|Location1.Y=2046.011mil|Location2.Y=2053.166mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1673.548mil|Location2.X=1680.704mil|Location1.Y=2046.011mil|Location2.Y=2053.166mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.917mil &lt; 5.906mil) Between Pad C_CP-2(685mil,1037.284mil) on Top Layer And Track (677.126mil,1055mil)(692.874mil,1055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.917mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2956.011mil|Location2.X=2963.166mil|Location1.Y=2733.548mil|Location2.Y=2740.704mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2956.011mil|Location2.X=2963.166mil|Location1.Y=2733.548mil|Location2.Y=2740.704mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.917mil &lt; 5.906mil) Between Pad C_VAA1-1(1947.284mil,1745mil) on Bottom Layer And Track (1965mil,1737.126mil)(1965mil,1752.874mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [4.917mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2966.833mil|Location2.X=2973.989mil|Location1.Y=2733.548mil|Location2.Y=2740.704mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2966.833mil|Location2.X=2973.989mil|Location1.Y=2733.548mil|Location2.Y=2740.704mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.917mil &lt; 5.906mil) Between Pad C_VAA1-2(1982.716mil,1745mil) on Bottom Layer And Track (1965mil,1737.126mil)(1965mil,1752.874mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [4.917mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3098.548mil|Location2.X=3105.704mil|Location1.Y=2436.833mil|Location2.Y=2443.989mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3098.548mil|Location2.X=3105.704mil|Location1.Y=2436.833mil|Location2.Y=2443.989mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.917mil &lt; 5.906mil) Between Pad C_VDD1-1(2110mil,1452.716mil) on Bottom Layer And Track (2102.126mil,1435mil)(2117.874mil,1435mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [4.917mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3098.548mil|Location2.X=3105.704mil|Location1.Y=2426.011mil|Location2.Y=2433.166mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3098.548mil|Location2.X=3105.704mil|Location1.Y=2426.011mil|Location2.Y=2433.166mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.917mil &lt; 5.906mil) Between Pad C_VDD1-2(2110mil,1417.284mil) on Bottom Layer And Track (2102.126mil,1435mil)(2117.874mil,1435mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [4.917mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2801.833mil|Location2.X=2808.989mil|Location1.Y=2683.548mil|Location2.Y=2690.704mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2801.833mil|Location2.X=2808.989mil|Location1.Y=2683.548mil|Location2.Y=2690.704mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.917mil &lt; 5.906mil) Between Pad C_VDDIO1-1(1817.716mil,1695mil) on Bottom Layer And Track (1800mil,1687.126mil)(1800mil,1702.874mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [4.917mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2791.011mil|Location2.X=2798.166mil|Location1.Y=2683.548mil|Location2.Y=2690.704mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2791.011mil|Location2.X=2798.166mil|Location1.Y=2683.548mil|Location2.Y=2690.704mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.917mil &lt; 5.906mil) Between Pad C_VDDIO1-2(1782.284mil,1695mil) on Bottom Layer And Track (1800mil,1687.126mil)(1800mil,1702.874mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [4.917mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDWEJRZ32PUATQEKZAMK2UN25RFEJPYPRTTOVS0UGW53HD505SE0MC"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Net Antennae (Tolerance=0mil) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2908.858mil|Location2.X=2932.276mil|Location1.Y=2972.454mil|Location2.Y=3006.371mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2908.858mil|Location2.X=2932.276mil|Location1.Y=2972.454mil|Location2.Y=3006.371mil|Absolute=True">Net Antennae: Arc (1875mil,1985mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2909.052mil|Location2.X=2932.469mil|Location1.Y=2977.361mil|Location2.Y=3011.278mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2909.052mil|Location2.X=2932.469mil|Location1.Y=2977.361mil|Location2.Y=3011.278mil|Absolute=True">Net Antennae: Arc (1875mil,1985mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2886.528mil|Location2.X=2905.659mil|Location1.Y=2956.278mil|Location2.Y=2983.127mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2886.528mil|Location2.X=2905.659mil|Location1.Y=2956.278mil|Location2.Y=2983.127mil|Absolute=True">Net Antennae: Arc (1875mil,1985mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2896.931mil|Location2.X=2916.063mil|Location1.Y=2982.235mil|Location2.Y=3009.084mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2896.931mil|Location2.X=2916.063mil|Location1.Y=2982.235mil|Location2.Y=3009.084mil|Absolute=True">Net Antennae: Arc (1875mil,1985mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2664.837mil|Location2.X=2688.254mil|Location1.Y=3101.265mil|Location2.Y=3135.181mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2664.837mil|Location2.X=2688.254mil|Location1.Y=3101.265mil|Location2.Y=3135.181mil|Absolute=True">Net Antennae: Track (1673.258mil,2109.686mil)(1699.074mil,2109.686mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2002.67mil|Location2.X=2071.769mil|Location1.Y=2506.753mil|Location2.Y=2617.33mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2002.67mil|Location2.X=2071.769mil|Location1.Y=2506.753mil|Location2.Y=2617.33mil|Absolute=True">Net Antennae: Via (1032.076mil,1536.158mil) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2620.122mil|Location2.X=2689.221mil|Location1.Y=2354.139mil|Location2.Y=2464.716mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2620.122mil|Location2.X=2689.221mil|Location1.Y=2354.139mil|Location2.Y=2464.716mil|Absolute=True">Net Antennae: Via (1649.528mil,1383.544mil) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3569.57mil|Location2.X=3638.669mil|Location1.Y=3293.087mil|Location2.Y=3403.664mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3569.57mil|Location2.X=3638.669mil|Location1.Y=3293.087mil|Location2.Y=3403.664mil|Absolute=True">Net Antennae: Via (2598.976mil,2322.492mil) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3836.619mil|Location2.X=3905.717mil|Location1.Y=3392.694mil|Location2.Y=3503.272mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3836.619mil|Location2.X=3905.717mil|Location1.Y=3392.694mil|Location2.Y=3503.272mil|Absolute=True">Net Antennae: Via (2866.024mil,2422.1mil) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3865.557mil|Location2.X=3934.655mil|Location1.Y=3796.997mil|Location2.Y=3907.574mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3865.557mil|Location2.X=3934.655mil|Location1.Y=3796.997mil|Location2.Y=3907.574mil|Absolute=True">Net Antennae: Via (2894.962mil,2826.402mil) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDXF0DHRDVE1V0EIKZF5YL4JRJHHGUKR0O4IKAVDCRCWHT00R5DIDG"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Matched Lengths(Tolerance=78.74mil) (InNetClass('DVP_D[7..0]'))</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2594.921mil|Location2.X=3488.905mil|Location1.Y=3589.711mil|Location2.Y=4347.205mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2594.921mil|Location2.X=3488.905mil|Location1.Y=3589.711mil|Location2.Y=4347.205mil|Absolute=True">Matched Net Lengths: Between Net DVP_D0 And Net DVP_D1 Length:1150.08mil is not within 78.74mil tolerance of Length:1565.39mil (336.57mil short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2594.921mil|Location2.X=3522.905mil|Location1.Y=3547.095mil|Location2.Y=4347.205mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2594.921mil|Location2.X=3522.905mil|Location1.Y=3547.095mil|Location2.Y=4347.205mil|Absolute=True">Matched Net Lengths: Between Net DVP_D0 And Net DVP_D2 Length:1425.222mil is not within 78.74mil tolerance of Length:1565.39mil (61.428mil short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2594.921mil|Location2.X=3547.905mil|Location1.Y=3589.711mil|Location2.Y=4347.205mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2594.921mil|Location2.X=3547.905mil|Location1.Y=3589.711mil|Location2.Y=4347.205mil|Absolute=True">Matched Net Lengths: Between Net DVP_D0 And Net DVP_D3 Length:1133.373mil is not within 78.74mil tolerance of Length:1565.39mil (353.277mil short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2594.921mil|Location2.X=3573.702mil|Location1.Y=3546.046mil|Location2.Y=4347.205mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2594.921mil|Location2.X=3573.702mil|Location1.Y=3546.046mil|Location2.Y=4347.205mil|Absolute=True">Matched Net Lengths: Between Net DVP_D0 And Net DVP_D4 Length:1383.784mil is not within 78.74mil tolerance of Length:1565.39mil (102.866mil short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2594.921mil|Location2.X=3599.291mil|Location1.Y=3589.711mil|Location2.Y=4347.205mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2594.921mil|Location2.X=3599.291mil|Location1.Y=3589.711mil|Location2.Y=4347.205mil|Absolute=True">Matched Net Lengths: Between Net DVP_D0 And Net DVP_D5 Length:1287.53mil is not within 78.74mil tolerance of Length:1565.39mil (199.12mil short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2594.921mil|Location2.X=3607.259mil|Location1.Y=3589.711mil|Location2.Y=4347.205mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2594.921mil|Location2.X=3607.259mil|Location1.Y=3589.711mil|Location2.Y=4347.205mil|Absolute=True">Matched Net Lengths: Between Net DVP_D0 And Net DVP_D6 Length:1162.728mil is not within 78.74mil tolerance of Length:1565.39mil (323.921mil short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Dise%C3%B1o de productos electr%C3%B3nicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2594.921mil|Location2.X=3669.905mil|Location1.Y=3589.711mil|Location2.Y=4347.205mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2594.921mil|Location2.X=3669.905mil|Location1.Y=3589.711mil|Location2.Y=4347.205mil|Absolute=True">Matched Net Lengths: Between Net DVP_D0 And Net DVP_D7 Length:1081.964mil is not within 78.74mil tolerance of Length:1565.39mil (404.686mil short) </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

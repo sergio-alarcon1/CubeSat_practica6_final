@@ -1,0 +1,203 @@
+Protel Design System Design Rule Check
+PCB File : C:\Users\sm713\Desktop\Materias 8vo semestre\Diseño de productos electrónicos\Practice_number_five\Practice_number_five\altium\PCB4_auto.PcbDoc
+Date     : 2/12/2026
+Time     : 2:22:17 a. m.
+
+Processing Rule : Clearance Constraint (Gap=29.528mil) (InNet('DVP_PIXCLK') And Not InComponent('U2') And Not InComponent('J1_PC104') And Not InComponent('U4_LEVEL_SHIFTER') And Not IsVia),(Not IsPad)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=5.984mil) (All),(Not IsPad and Not InComponent('U1_IMU'))
+   Violation between Clearance Constraint: (Collision < 5.984mil) Track (2835mil,3167.716mil)(2958mil,3044.716mil) on Bottom Layer 
+   Violation between Clearance Constraint: (Collision < 5.984mil) Track (2835mil,3167.716mil)(2958mil,3044.716mil) on Bottom Layer 
+   Violation between Clearance Constraint: (Collision < 5.984mil) Between Track (2835mil,3167.716mil)(2958mil,3044.716mil) on Bottom Layer And Track (2935mil,2652mil)(2935mil,3167.716mil) on Bottom Layer 
+   Violation between Clearance Constraint: (Collision < 5.984mil) Track (2935mil,2652mil)(2935mil,3167.716mil) on Bottom Layer 
+   Violation between Clearance Constraint: (Collision < 5.984mil) Track (2935mil,2652mil)(2935mil,3167.716mil) on Bottom Layer 
+   Violation between Clearance Constraint: (Collision < 5.984mil) Track (2935mil,2652mil)(2935mil,3167.716mil) on Bottom Layer 
+Rule Violations :6
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+   Violation between Short-Circuit Constraint: Between Track (2835mil,3167.716mil)(2958mil,3044.716mil) on Bottom Layer And Track (2935mil,2652mil)(2935mil,3167.716mil) on Bottom Layer Location : [X = 3935mil][Y = 4067.716mil]
+Rule Violations :1
+
+Processing Rule : Un-Routed Net Constraint ( (All) )
+   Violation between Un-Routed Net Constraint: Net MTQ_IN1_X Between Arc (1875mil,1985mil) on Top Layer And Pad J1_PC104-36(2335mil,3167.716mil) on Multi-Layer 
+   Violation between Un-Routed Net Constraint: Net CAM_VSYNC_1V8 Between Pad U2-E2(1789.37mil,1476.378mil) on Top Layer And Arc (1875mil,1985mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net MTQ_IN1_X Between Via (1032.076mil,1536.158mil) from Top Layer to Bottom Layer And Arc (1875mil,1985mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net CAM_VSYNC_1V8 Between Arc (1875mil,1985mil) on Top Layer And Via (2866.024mil,2422.1mil) from Top Layer to Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net +3.3V_REG Between Pad U1_IMU-8(1764.528mil,2135.768mil) on Top Layer And Pad C_IMU_VDDIO-1(1805mil,2205mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad U1_CAM_PWR-2(2507.796mil,1460mil) on Top Layer And Pad C_IN2-2(2680mil,1445mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net V3P3 Between Pad U4_BLDC-15(1025mil,735mil) on Top Layer And Pad C_V3P3-1(1195mil,777.44mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad U3_LEVEL_SHIFTER-11(2650.158mil,2628.204mil) on Top Layer And Pad C_VCCB-2(2735mil,2609.606mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad U2-G8(2025.59mil,1397.638mil) on Top Layer And Pad C_VDD1-2(2110mil,1417.284mil) on Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net VBAT Between Pad C_VM_Y-1(675mil,1270.788mil) on Top Layer And Pad U2_MTQ_Y-1(806.22mil,1311.182mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad C_VM_Y-2(675mil,1320mil) on Top Layer And Pad U2_MTQ_Y-4(806.22mil,1252.126mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad C_VM_Z-2(715mil,619.606mil) on Bottom Layer And Pad U3_MTQ_Z-4(831.22mil,634.528mil) on Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net +2.8V_REG Between Pad Reg_-2(2325mil,1237.716mil) on Bottom Layer And Pad Regulador-2(2463mil,1272.204mil) on Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad Regulador-4(2463mil,1323.386mil) on Bottom Layer And Pad U1_CAM_PWR-2(2507.796mil,1460mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net +3.3V_SW_CAM Between Pad Regulador-7(2637mil,1272.204mil) on Bottom Layer And Pad Regulador-5(2637mil,1323.386mil) on Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net +3.3V_SW_CAM Between Track (2557mil,1272mil)(2582.386mil,1246.614mil) on Bottom Layer And Pad Regulador-7(2637mil,1272.204mil) on Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net +3.3V_REG Between Pad U1_CAM_PWR-1(2507.796mil,1434.41mil) on Top Layer And Via (2692mil,1314.28mil) from Top Layer to Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net +3.3V_SW_CAM Between Track (2385mil,1457.41mil)(2408mil,1434.41mil) on Top Layer And Pad U1_CAM_PWR-5(2432.204mil,1460mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net +3.3V_REG Between Pad U1_IMU-2(1725.158mil,2044.232mil) on Top Layer And Pad U1_IMU-3(1744.842mil,2044.232mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net +3.3V_REG Between Pad U1_IMU-3(1744.842mil,2044.232mil) on Top Layer And Pad U1_IMU-5(1770.926mil,2070.316mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net +3.3V_REG Between Pad U1_IMU-8(1764.528mil,2135.768mil) on Top Layer And Pad U1_IMU-5(1770.926mil,2070.316mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad U1_IMU-6(1770.926mil,2090mil) on Top Layer And Pad U1_IMU-7(1770.926mil,2109.686mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad U1_IMU-7(1770.926mil,2109.686mil) on Top Layer And Track (1854.212mil,2205mil)(1881.606mil,2232.394mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net VBAT Between Via (666mil,1574.492mil) from Top Layer to Bottom Layer And Pad U1_MTQ_X-1(800mil,1549.686mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad U1_MTQ_X-4(800mil,1490.63mil) on Top Layer And Via (958.504mil,1537.528mil) from Top Layer to Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net +3.3V_REG Between Pad U1_MTQ_X-8(877.56mil,1549.686mil) on Top Layer And Pad U2_MTQ_Y-8(883.78mil,1311.182mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net +3.3V_REG Between Pad U1_MTQ_X-8(877.56mil,1549.686mil) on Top Layer And Via (924mil,1605.492mil) from Top Layer to Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad U2_MAG-11(1130.158mil,2725.196mil) on Top Layer And Pad U2_MAG-9(1169.528mil,2725.196mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net +3.3V_REG Between Via (1051.508mil,2744mil) from Top Layer to Bottom Layer And Pad U2_MAG-13(1089.804mil,2704.528mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net +3.3V_REG Between Pad U2_MAG-2(1130.158mil,2624.804mil) on Top Layer And Pad U2_MAG-4(1169.528mil,2624.804mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net +3.3V_REG Between Pad U2_MAG-4(1169.528mil,2624.804mil) on Top Layer And Via (1236.534mil,2616.456mil) from Top Layer to Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad U2_MAG-9(1169.528mil,2725.196mil) on Top Layer And Via (1190mil,2810.63mil) from Top Layer to Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net I2C_SCL_1V8 Between Pad U2-D2(1789.37mil,1515.748mil) on Top Layer And Via (1832.456mil,1284.528mil) from Top Layer to Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net I2C_SDA_1V8 Between Via (1649.528mil,1383.544mil) from Top Layer to Bottom Layer And Pad U2-D3(1828.74mil,1515.748mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net CAM_PIXCLK_1V8 Between Pad U2-E3(1828.74mil,1476.378mil) on Top Layer And Via (2899.614mil,2311.492mil) from Top Layer to Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad U2-F5(1907.48mil,1437.008mil) on Top Layer And Pad U2-F7(1986.22mil,1437.008mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad U2-F7(1986.22mil,1437.008mil) on Top Layer And Pad U2-G8(2025.59mil,1397.638mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net CAM_D5 Between Pad U2-G2(1789.37mil,1397.638mil) on Top Layer And Pad U3_LEVEL_SHIFTER-7(2573.386mil,2401.796mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net CAM_D6 Between Pad U2-G3(1828.74mil,1397.638mil) on Top Layer And Via (2598.976mil,2322.492mil) from Top Layer to Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net CAM_D7 Between Pad U2-G4(1868.11mil,1397.638mil) on Top Layer And Pad U3_LEVEL_SHIFTER-9(2624.566mil,2401.796mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net +3.3V_REG Between Track (2349mil,2739.394mil)(2349mil,2793.508mil) on Top Layer And Pad U3_LEVEL_SHIFTER-19(2445.434mil,2628.204mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net +1.8V_DIG Between Pad U3_LEVEL_SHIFTER-2(2445.434mil,2401.796mil) on Top Layer And Via (2489.508mil,2322.394mil) from Top Layer to Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net VBAT Between Track (715mil,519.624mil)(716mil,518.624mil) on Bottom Layer And Pad U3_MTQ_Z-1(831.22mil,575.472mil) on Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net +3.3V_REG Between Pad U3_MTQ_Z-8(908.78mil,575.472mil) on Bottom Layer And Track (1000mil,519.606mil)(1027.394mil,547mil) on Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net VBAT Between Pad U4_BLDC-11(798.592mil,811.772mil) on Top Layer And Pad U4_BLDC-4(798.592mil,990.906mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Via (716mil,701.114mil) from Top Layer to Bottom Layer And Pad U4_BLDC-14(798.592mil,735mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad U4_BLDC-20(1025mil,862.952mil) on Top Layer And Pad U4_BLDC-28(1025mil,1067.678mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Pad U4_BLDC-20(1025mil,862.952mil) on Top Layer And Via (1163.228mil,832.56mil) from Top Layer to Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net VBAT Between Via (716mil,1189.28mil) from Top Layer to Bottom Layer And Pad U4_BLDC-4(798.592mil,990.906mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net GND Between Via (2864.37mil,2738.976mil) from Top Layer to Bottom Layer And Pad U4_LEVEL_SHIFTER-11(3045.158mil,2593.204mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net DVP_PIXCLK Between Pad U4_LEVEL_SHIFTER-17(2891.614mil,2593.204mil) on Top Layer And Via (2894.962mil,2826.402mil) from Top Layer to Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net +3.3V_REG Between Track (2735mil,2513.624mil)(2744mil,2504.624mil) on Top Layer And Pad U4_LEVEL_SHIFTER-19(2840.434mil,2593.204mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net +1.8V_DIG Between Pad U4_LEVEL_SHIFTER-2(2840.434mil,2366.796mil) on Top Layer And Track (2840mil,2249.606mil)(2867.394mil,2277mil) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net +1.8V_DIG Between Via (1964mil,1671.366mil) from Top Layer to Bottom Layer And Track (1974.858mil,1634mil)(1975mil,1633.858mil) on Top Layer 
+Rule Violations :54
+
+Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=20.079mil) (Max=50mil) (Preferred=29.921mil) (InNetClass('MOTOR_LINES'))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=5.984mil) (Max=30mil) (Preferred=10mil) (All)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=12mil) (Max=50mil) (Preferred=25.197mil) (InNetClass('POWER_NETS'))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=9.842mil) (Max=11.811mil) (Preferred=9.842mil) (InNet('DVP_PIXCLK') Or InNet('DVP_HSYNC') Or InNet('DVP_VSYNC') Or InNet('DVP_D0') Or InNet('DVP_D1') Or InNet('DVP_D2') Or InNet('DVP_D3') Or InNet('DVP_D4') Or InNet('DVP_D5') Or InNet('DVP_D6') Or InNet('DVP_D7') Or InNet('DVP_D8') Or InNet('DVP_D9') Or InNet('DVP_D10') Or InNet('DVP_D11') Or InNet('SPI_IMU_SCK'))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=5.906mil) (Max=14.961mil) (Preferred=9.842mil) (All)
+Rule Violations :0
+
+Processing Rule : Routing Topology Rule(Topology=Shortest) (All)
+Rule Violations :0
+
+Processing Rule : Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
+Rule Violations :0
+
+Processing Rule : Minimum Annular Ring (Minimum=3.9mil) (InComponent('U1_MTQ_X') Or InComponent('U2_MTQ_Y') Or InComponent('U3_MTQ_Z'))
+Rule Violations :0
+
+Processing Rule : Minimum Annular Ring (Minimum=5.906mil) (All)
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=4.921mil) (Max=137.795mil) (All)
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=3.9mil) (Max=137mil) (Footprint = 'SON50P200X200X80-9N')
+Rule Violations :0
+
+Processing Rule : Hole To Hole Clearance (Gap=10mil) (All),(All)
+   Violation between Hole To Hole Clearance Constraint: (Collision < 10mil) Between Via (860mil,383.504mil) from Top Layer to Bottom Layer And Via (860mil,384mil) from Top Layer to Bottom Layer Pad/Via Touching Holes
+Rule Violations :1
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=3.937mil) (All),(All)
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U1_MTQ_X-1(800mil,1549.686mil) on Top Layer And Pad U1_MTQ_X-9(838.78mil,1520.158mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U1_MTQ_X-2(800mil,1530mil) on Top Layer And Pad U1_MTQ_X-9(838.78mil,1520.158mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U1_MTQ_X-3(800mil,1510.316mil) on Top Layer And Pad U1_MTQ_X-9(838.78mil,1520.158mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U1_MTQ_X-4(800mil,1490.63mil) on Top Layer And Pad U1_MTQ_X-9(838.78mil,1520.158mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U1_MTQ_X-5(877.56mil,1490.63mil) on Top Layer And Pad U1_MTQ_X-9(838.78mil,1520.158mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U1_MTQ_X-6(877.56mil,1510.316mil) on Top Layer And Pad U1_MTQ_X-9(838.78mil,1520.158mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U1_MTQ_X-7(877.56mil,1530mil) on Top Layer And Pad U1_MTQ_X-9(838.78mil,1520.158mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U1_MTQ_X-8(877.56mil,1549.686mil) on Top Layer And Pad U1_MTQ_X-9(838.78mil,1520.158mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.782mil < 3.937mil) Between Pad U2_MAG-1(1110.472mil,2624.804mil) on Top Layer And Pad U2_MAG-16(1089.804mil,2645.472mil) on Top Layer [Top Solder] Mask Sliver [2.782mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.936mil (0.1mm) < 3.937mil (0.1mm)) Between Pad U2_MAG-10(1149.842mil,2725.196mil) on Top Layer And Pad U2_MAG-11(1130.158mil,2725.196mil) on Top Layer [Top Solder] Mask Sliver [3.936mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.782mil < 3.937mil) Between Pad U2_MAG-12(1110.472mil,2725.196mil) on Top Layer And Pad U2_MAG-13(1089.804mil,2704.528mil) on Top Layer [Top Solder] Mask Sliver [2.782mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.936mil (0.1mm) < 3.937mil (0.1mm)) Between Pad U2_MAG-14(1089.804mil,2684.842mil) on Top Layer And Pad U2_MAG-15(1089.804mil,2665.158mil) on Top Layer [Top Solder] Mask Sliver [3.936mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.936mil (0.1mm) < 3.937mil (0.1mm)) Between Pad U2_MAG-2(1130.158mil,2624.804mil) on Top Layer And Pad U2_MAG-3(1149.842mil,2624.804mil) on Top Layer [Top Solder] Mask Sliver [3.936mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.782mil < 3.937mil) Between Pad U2_MAG-4(1169.528mil,2624.804mil) on Top Layer And Pad U2_MAG-5(1190.196mil,2645.472mil) on Top Layer [Top Solder] Mask Sliver [2.782mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.936mil (0.1mm) < 3.937mil (0.1mm)) Between Pad U2_MAG-6(1190.196mil,2665.158mil) on Top Layer And Pad U2_MAG-7(1190.196mil,2684.842mil) on Top Layer [Top Solder] Mask Sliver [3.936mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.782mil < 3.937mil) Between Pad U2_MAG-8(1190.196mil,2704.528mil) on Top Layer And Pad U2_MAG-9(1169.528mil,2725.196mil) on Top Layer [Top Solder] Mask Sliver [2.782mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U2_MTQ_Y-1(806.22mil,1311.182mil) on Top Layer And Pad U2_MTQ_Y-9(845mil,1281.654mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U2_MTQ_Y-2(806.22mil,1291.496mil) on Top Layer And Pad U2_MTQ_Y-9(845mil,1281.654mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U2_MTQ_Y-3(806.22mil,1271.812mil) on Top Layer And Pad U2_MTQ_Y-9(845mil,1281.654mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U2_MTQ_Y-4(806.22mil,1252.126mil) on Top Layer And Pad U2_MTQ_Y-9(845mil,1281.654mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U2_MTQ_Y-5(883.78mil,1252.126mil) on Top Layer And Pad U2_MTQ_Y-9(845mil,1281.654mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U2_MTQ_Y-6(883.78mil,1271.812mil) on Top Layer And Pad U2_MTQ_Y-9(845mil,1281.654mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U2_MTQ_Y-7(883.78mil,1291.496mil) on Top Layer And Pad U2_MTQ_Y-9(845mil,1281.654mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U2_MTQ_Y-8(883.78mil,1311.182mil) on Top Layer And Pad U2_MTQ_Y-9(845mil,1281.654mil) on Top Layer [Top Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U3_MTQ_Z-1(831.22mil,575.472mil) on Bottom Layer And Pad U3_MTQ_Z-9(870mil,605mil) on Bottom Layer [Bottom Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U3_MTQ_Z-2(831.22mil,595.158mil) on Bottom Layer And Pad U3_MTQ_Z-9(870mil,605mil) on Bottom Layer [Bottom Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U3_MTQ_Z-3(831.22mil,614.842mil) on Bottom Layer And Pad U3_MTQ_Z-9(870mil,605mil) on Bottom Layer [Bottom Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U3_MTQ_Z-4(831.22mil,634.528mil) on Bottom Layer And Pad U3_MTQ_Z-9(870mil,605mil) on Bottom Layer [Bottom Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U3_MTQ_Z-5(908.78mil,634.528mil) on Bottom Layer And Pad U3_MTQ_Z-9(870mil,605mil) on Bottom Layer [Bottom Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U3_MTQ_Z-6(908.78mil,614.842mil) on Bottom Layer And Pad U3_MTQ_Z-9(870mil,605mil) on Bottom Layer [Bottom Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U3_MTQ_Z-7(908.78mil,595.158mil) on Bottom Layer And Pad U3_MTQ_Z-9(870mil,605mil) on Bottom Layer [Bottom Solder] Mask Sliver [2.56mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.56mil < 3.937mil) Between Pad U3_MTQ_Z-8(908.78mil,575.472mil) on Bottom Layer And Pad U3_MTQ_Z-9(870mil,605mil) on Bottom Layer [Bottom Solder] Mask Sliver [2.56mil]
+Rule Violations :32
+
+Processing Rule : Silk To Solder Mask (Clearance=5.906mil) (IsPad),(All)
+   Violation between Silk To Solder Mask Clearance Constraint: (4.917mil < 5.906mil) Between Pad C_CP-1(685mil,1072.716mil) on Top Layer And Track (677.126mil,1055mil)(692.874mil,1055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.917mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.917mil < 5.906mil) Between Pad C_CP-2(685mil,1037.284mil) on Top Layer And Track (677.126mil,1055mil)(692.874mil,1055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.917mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.917mil < 5.906mil) Between Pad C_VAA1-1(1947.284mil,1745mil) on Bottom Layer And Track (1965mil,1737.126mil)(1965mil,1752.874mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [4.917mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.917mil < 5.906mil) Between Pad C_VAA1-2(1982.716mil,1745mil) on Bottom Layer And Track (1965mil,1737.126mil)(1965mil,1752.874mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [4.917mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.917mil < 5.906mil) Between Pad C_VDD1-1(2110mil,1452.716mil) on Bottom Layer And Track (2102.126mil,1435mil)(2117.874mil,1435mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [4.917mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.917mil < 5.906mil) Between Pad C_VDD1-2(2110mil,1417.284mil) on Bottom Layer And Track (2102.126mil,1435mil)(2117.874mil,1435mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [4.917mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.917mil < 5.906mil) Between Pad C_VDDIO1-1(1817.716mil,1695mil) on Bottom Layer And Track (1800mil,1687.126mil)(1800mil,1702.874mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [4.917mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (4.917mil < 5.906mil) Between Pad C_VDDIO1-2(1782.284mil,1695mil) on Bottom Layer And Track (1800mil,1687.126mil)(1800mil,1702.874mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [4.917mil]
+Rule Violations :8
+
+Processing Rule : Silk to Silk (Clearance=5.906mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Net Antennae (Tolerance=0mil) (All)
+   Violation between Net Antennae: Arc (1875mil,1985mil) on Top Layer 
+   Violation between Net Antennae: Arc (1875mil,1985mil) on Top Layer 
+   Violation between Net Antennae: Arc (1875mil,1985mil) on Top Layer 
+   Violation between Net Antennae: Arc (1875mil,1985mil) on Top Layer 
+   Violation between Net Antennae: Track (1673.258mil,2109.686mil)(1699.074mil,2109.686mil) on Top Layer 
+   Violation between Net Antennae: Via (1032.076mil,1536.158mil) from Top Layer to Bottom Layer 
+   Violation between Net Antennae: Via (1649.528mil,1383.544mil) from Top Layer to Bottom Layer 
+   Violation between Net Antennae: Via (2598.976mil,2322.492mil) from Top Layer to Bottom Layer 
+   Violation between Net Antennae: Via (2866.024mil,2422.1mil) from Top Layer to Bottom Layer 
+   Violation between Net Antennae: Via (2894.962mil,2826.402mil) from Top Layer to Bottom Layer 
+Rule Violations :10
+
+Processing Rule : Board Clearance Constraint (Gap=0mil) (All)
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=78.74mil) (InNetClass('DVP_D[7..0]'))
+   Violation between Matched Net Lengths: Between Net DVP_D0 And Net DVP_D1 Length:1150.08mil is not within 78.74mil tolerance of Length:1565.39mil (336.57mil short) 
+   Violation between Matched Net Lengths: Between Net DVP_D0 And Net DVP_D2 Length:1425.222mil is not within 78.74mil tolerance of Length:1565.39mil (61.428mil short) 
+   Violation between Matched Net Lengths: Between Net DVP_D0 And Net DVP_D3 Length:1133.373mil is not within 78.74mil tolerance of Length:1565.39mil (353.277mil short) 
+   Violation between Matched Net Lengths: Between Net DVP_D0 And Net DVP_D4 Length:1383.784mil is not within 78.74mil tolerance of Length:1565.39mil (102.866mil short) 
+   Violation between Matched Net Lengths: Between Net DVP_D0 And Net DVP_D5 Length:1287.53mil is not within 78.74mil tolerance of Length:1565.39mil (199.12mil short) 
+   Violation between Matched Net Lengths: Between Net DVP_D0 And Net DVP_D6 Length:1162.728mil is not within 78.74mil tolerance of Length:1565.39mil (323.921mil short) 
+   Violation between Matched Net Lengths: Between Net DVP_D0 And Net DVP_D7 Length:1081.964mil is not within 78.74mil tolerance of Length:1565.39mil (404.686mil short) 
+Rule Violations :7
+
+Processing Rule : Room_CMOS (Bounding Region = (2710mil, 2320mil, 3065mil, 2675mil) (False)
+Rule Violations :0
+
+Processing Rule : Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)
+Rule Violations :0
+
+
+Violations Detected : 119
+Waived Violations : 0
+Time Elapsed        : 00:00:02
