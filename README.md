@@ -18,3 +18,4 @@ Repositorio para el desarrollo del **Proyecto CubeSat UD34 2026**.
 
 ## 💡 Índice
 - [📄 Documentos](Documentos)
+- [🛰️ CubeSat UD34](./CubeSat_UD34)
